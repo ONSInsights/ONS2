@@ -47,7 +47,6 @@ export default function Essay({ slug }) {
           </div>
           <h1 className="reveal">{e.title}</h1>
           <p className="essay-standfirst reveal">{e.description}</p>
-          {e.date ? <p className="essay-date reveal">{e.date}</p> : null}
           <div className="essay-rule reveal" aria-hidden="true" />
           {e.body ? (
             <div className="essay-cols">

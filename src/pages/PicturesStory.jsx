@@ -24,13 +24,13 @@ const TIMELINE = [
 ];
 
 const LEDGER = [
-  'Class Liaison — four years',
-  'Vice President, NAIPES — 2020–2021',
-  'Student Work Study — Faculty of Engineering',
-  'Engineering Intern — NIFOR (fabrication & testing)',
-  'E-Commerce & Operations — Kiddies Books Emporium (10,000+ books)',
-  'NYSC — Tractor Hiring Agency, Delta State',
-  'NIAE — Delta State Chapter & Secondary School Outreach',
+  'Class Liaison · four years',
+  'Vice President, NAIPES · 2020–2021',
+  'Student Work Study · Faculty of Engineering',
+  'Engineering Intern · NIFOR (fabrication & testing)',
+  'E-Commerce & Operations · Kiddies Books Emporium (10,000+ books)',
+  'NYSC · Tractor Hiring Agency, Delta State',
+  'NIAE · Delta State Chapter & Secondary School Outreach',
 ];
 
 const STEPS = [
@@ -191,7 +191,7 @@ export default function PicturesStory() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>Field practice — UNIBEN</figcaption>
+                  <figcaption>Field practice · UNIBEN</figcaption>
                 </figure>
                 <figure className="case-figure story-figure">
                   <img
@@ -238,7 +238,7 @@ export default function PicturesStory() {
                     alt="Osasumwen taking field notes beside industrial machinery during her NIFOR engineering rotation"
                     loading="lazy"
                   />
-                  <figcaption>NIFOR — machinery fabrication &amp; testing</figcaption>
+                  <figcaption>NIFOR: machinery fabrication &amp; testing</figcaption>
                 </figure>
                 <figure className="case-figure story-figure">
                   <img
@@ -256,7 +256,7 @@ export default function PicturesStory() {
                 alt="Osasumwen in NYSC uniform holding her certificate outdoors in Delta State"
                 loading="lazy"
               />
-              <figcaption>NYSC service — Tractor Hiring Agency, Delta State</figcaption>
+              <figcaption>NYSC service: Tractor Hiring Agency, Delta State</figcaption>
             </figure>
             <div className="story-plate plate-2">
               <div className="plate-grid">
@@ -266,7 +266,7 @@ export default function PicturesStory() {
                     alt="Osasumwen with colleagues at the Nigerian Institution of Agricultural Engineers Delta State Chapter conference"
                     loading="lazy"
                   />
-                  <figcaption>NIAE — Delta State Chapter</figcaption>
+                  <figcaption>NIAE · Delta State Chapter</figcaption>
                 </figure>
                 <figure className="case-figure story-figure">
                   <img
@@ -314,7 +314,7 @@ export default function PicturesStory() {
                 alt="Silhouetted fingers pinching a golden sunset on the horizon"
                 loading="lazy"
               />
-              <figcaption>Perspective — looking closer changes what you see.</figcaption>
+              <figcaption>Perspective: looking closer changes what you see.</figcaption>
             </figure>
           </div>
           <div className="ps-media">

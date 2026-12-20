@@ -5060,6 +5060,13 @@ h2.reveal.visible {
   transform: translateX(4px);
 }
 
+.work-exhibit-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
 .work-exhibit-live {
   position: relative;
   z-index: 2;
@@ -5977,3 +5984,171 @@ h2.reveal.visible {
     padding-top: 0;
   }
 }
+
+/* ============================================================
+   IN-PAGE DEMO VIDEO MODAL & TRIGGER BUTTON
+   ============================================================ */
+.video-trigger-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0 0 2px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.work-exhibit-live.video-trigger-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--paper-soft);
+  border-bottom: 1px solid rgba(241, 237, 228, 0.28);
+  padding-bottom: 2px;
+}
+
+.work-exhibit-live.video-trigger-btn:hover,
+.work-exhibit-live.video-trigger-btn:focus-visible {
+  color: var(--brass);
+  border-bottom-color: var(--brass);
+}
+
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(17, 16, 14, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 40px);
+  animation: videoModalFade 180ms var(--ease);
+}
+
+@keyframes videoModalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.video-modal-dialog {
+  width: min(980px, 100%);
+  background: var(--graphite);
+  color: var(--paper);
+  border: 1px solid rgba(241, 237, 228, 0.16);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.video-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid rgba(241, 237, 228, 0.12);
+}
+
+.video-modal-heading {
+  min-width: 0;
+}
+
+.video-modal-kicker {
+  margin: 0 0 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.video-modal-title {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--paper);
+}
+
+.video-modal-close {
+  flex: none;
+  appearance: none;
+  background: transparent;
+  color: var(--paper-soft);
+  border: 1px solid rgba(241, 237, 228, 0.24);
+  padding: 7px 13px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.video-modal-close:hover,
+.video-modal-close:focus-visible {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+
+.video-modal-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0c0a;
+}
+
+.video-modal-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 13px 22px;
+  border-top: 1px solid rgba(241, 237, 228, 0.12);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+}
+
+.video-modal-note {
+  color: var(--stone-light, rgba(241, 237, 228, 0.65));
+}
+
+.video-modal-ext {
+  color: var(--paper-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(241, 237, 228, 0.3);
+  padding-bottom: 1px;
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.video-modal-ext:hover,
+.video-modal-ext:focus-visible {
+  color: var(--brass);
+  border-bottom-color: var(--brass);
+}
+
+@media (max-width: 640px) {
+  .video-modal-head,
+  .video-modal-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+

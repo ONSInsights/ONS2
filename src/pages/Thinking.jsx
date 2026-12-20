@@ -398,7 +398,7 @@ export default function Thinking() {
             'For me, a good solution starts with asking better questions.',
           ]}
           practice={{
-            text: 'WEAVE \u2014 researching workforce coordination challenges across 50+ responses before settling on a product solution.',
+            text: 'WEAVE: researching workforce coordination challenges across 50+ responses before settling on a product solution.',
             to: '/selected-work/weave',
           }}
         />
@@ -425,7 +425,7 @@ export default function Thinking() {
             "I'd rather leave a conversation with a better understanding than enter it determined to win.",
           ]}
           practice={{
-            text: 'MeshTab \u2014 considering how different members of a group experience shared expenses and settlement.',
+            text: 'MeshTab: considering how different members of a group experience shared expenses and settlement.',
             to: '/selected-work/meshtab',
           }}
         />
@@ -452,7 +452,7 @@ export default function Thinking() {
             'For me, good design has to account for the world people actually live in, not just the ideal conditions we imagine for them.',
           ]}
           practice={{
-            text: 'SafeSignal \u2014 designing a calculator-disguised, low-visibility safety workflow for coerced real-world threat environments.',
+            text: 'SafeSignal: designing a calculator-disguised, low-visibility safety workflow for coerced real-world threat environments.',
             to: '/selected-work/safesignal',
           }}
         />
@@ -527,7 +527,7 @@ export default function Thinking() {
             "For me, being wrong doesn't have to end the conversation. Sometimes, it's where a more meaningful one begins.",
           ]}
           practice={{
-            text: 'DeepClear \u2014 introducing fail-closed human intervention when automated findings are contested or unreliable.',
+            text: 'DeepClear: introducing fail-closed human intervention when automated findings are contested or unreliable.',
             to: '/selected-work/deepclear',
           }}
         />

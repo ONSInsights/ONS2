@@ -143,7 +143,7 @@ export default function PicturesThinking() {
                 fontFamily="IBM Plex Mono, monospace"
                 letterSpacing="1.6"
               >
-                01 — 07 · SEVEN WORKING PRINCIPLES
+                01 to 07 · SEVEN WORKING PRINCIPLES
               </text>
             </svg>
           </div>

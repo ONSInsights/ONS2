@@ -73,16 +73,17 @@ export function buildLlmsTxt() {
     const stageRow = item.brief.find(([k]) => k === 'Stage');
     const role = roleRow ? roleRow[1].replace(/\.$/, '') : '';
     const stage = stageRow ? stageRow[1].replace(/\.$/, '') : '';
-    return `- [${item.name}](${url}): ${item.tagline} Role: ${role}. Stage: ${stage}. Live demo: ${item.live.url}`;
+    const videoSuffix = item.demoVideo ? ` Demo video: ${item.demoVideo.url}` : '';
+    return `- [${item.name}](${url}): ${item.tagline} Role: ${role}. Stage: ${stage}. Live demo: ${item.live.url}${videoSuffix}`;
   }).join('\n');
 
   const essayLines = ESSAY_ORDER.map((slug) => {
     const essay = ESSAYS[slug];
     const url = `${CANONICAL_HOST}/journal/${slug}`;
-    return `- [${essay.title}](${url}) (${essay.date}): ${essay.description}`;
+    return `- [${essay.title}](${url}): ${essay.description}`;
   }).join('\n');
 
-  return `# ONSInsights — Osasumwen Ngozi Scott
+  return `# ONSInsights · Osasumwen Ngozi Scott
 
 > Personal brand, Product Management portfolio, and editorial publication by Osasumwen Ngozi Scott. A different route into product. A perspective worth exploring.
 

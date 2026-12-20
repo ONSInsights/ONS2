@@ -154,15 +154,14 @@ export default function Journal() {
           </ol>
         </section>
 
-        {/* FEATURED LATEST — hidden when no essay has a body or filtered */}
+        {/* FEATURED ESSAY — hidden when no essay has a body or filtered */}
         {latest && (
-          <section className="journal-featured" aria-label="Latest from the Journal">
-            <p className="contents-label eyebrow reveal">Latest from the Journal</p>
+          <section className="journal-featured" aria-label="Featured essay">
+            <p className="contents-label eyebrow reveal">Featured Essay</p>
             <h2 className="featured-title reveal">
               <RouteLink to={`/journal/${latest.slug}`}>{latest.title}</RouteLink>
             </h2>
             <p className="sec-body reveal">{latest.description}</p>
-            <p className="featured-date reveal">{latest.date}</p>
           </section>
         )}
 
@@ -187,7 +186,6 @@ export default function Journal() {
                       <span className="idx-sub">{e.description}</span>
                       <span className="idx-tags">
                         {PRODUCT_SYSTEMS.has(slug) ? 'Product & Systems' : 'Perspective & Craft'}
-                        {e.date ? ` · ${e.date}` : ''}
                       </span>
                     </span>
                     <span className="row-arrow" aria-hidden="true">

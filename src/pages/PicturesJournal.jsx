@@ -91,10 +91,10 @@ export default function PicturesJournal() {
       </section>
 
       <div className="container">
-        {/* FEATURED LATEST */}
+        {/* FEATURED ESSAY */}
         {latest && (
-          <section className="pj-featured reveal" aria-label="Latest from the Journal">
-            <p className="contents-label eyebrow">Latest from the Journal</p>
+          <section className="pj-featured reveal" aria-label="Featured essay">
+            <p className="contents-label eyebrow">Featured Essay</p>
             <div className="pj-featured-motif" aria-hidden="true">
               <JournalMotif slug={latest.slug} />
             </div>
@@ -102,7 +102,6 @@ export default function PicturesJournal() {
               <RouteLink to={`/journal/${latest.slug}`}>{latest.title}</RouteLink>
             </h2>
             <p className="sec-body">{latest.description}</p>
-            <p className="featured-date">{latest.date}</p>
           </section>
         )}
 
@@ -144,7 +143,6 @@ export default function PicturesJournal() {
                       <span className="idx-sub">{e.description}</span>
                       <span className="idx-tags">
                         {PRODUCT_SYSTEMS.has(slug) ? 'Product & Systems' : 'Perspective & Craft'}
-                        {e.date ? ` · ${e.date}` : ''}
                       </span>
                     </span>
                     <span className="row-arrow" aria-hidden="true">

@@ -23,7 +23,6 @@ export const ESSAYS = {
     title: 'The PRD Is Dead. Long Live The PRD.',
     description:
       'What happens when traditional product documentation meets the realities of modern product development?',
-    date: 'August 4, 2026',
     linkedin: 'https://www.linkedin.com/pulse/prd-dead-long-live-osasumwen-scott-k1fje',
     body: [
       { t: 'p', x: 'There is a version of you that exists only on paper. It shows up whenever you write down what you\u2019re about to build, and most of the time, it lies.' },
@@ -57,7 +56,6 @@ export const ESSAYS = {
     title: 'The Last Mile Isn\u2019t a Logistics Problem',
     description:
       'Exploring the distance between building something that works and building something people can actually use.',
-    date: 'August 12, 2026',
     linkedin: 'https://www.linkedin.com/pulse/last-mile-isnt-logistics-problem-osasumwen-scott-2pu3e',
     body: [
       { t: 'p', x: 'It\u2019s a trust problem. And you can\u2019t solve a trust problem with a better app.' },
@@ -90,7 +88,6 @@ export const ESSAYS = {
     title: 'No Such Thing As A Mistake.',
     description:
       "A reflection on mistakes, hindsight, learning and the stories we tell ourselves about things that didn't go as planned.",
-    date: 'August 19, 2026',
     linkedin: 'https://www.linkedin.com/pulse/thing-mistake-osasumwen-scott-ach5e',
     body: [
       { t: 'p', x: 'There is a particular kind of silence that happens at a fitting when something is wrong. Not the fabric-shifting sound of a client turning in front of a mirror. The other kind, the pause right before you both notice the same thing at the same time.' },
@@ -127,7 +124,6 @@ export const ESSAYS = {
     title: 'The Trust I Never Had to Earn Twice.',
     description:
       'Exploring trust, consistency and the relationships in which actions speak louder than repeated explanations.',
-    date: 'August 26, 2026',
     linkedin: 'https://www.linkedin.com/pulse/trust-i-never-had-earn-twice-osasumwen-scott-yzute',
     body: [
       { t: 'p', x: 'There is a particular kind of confidence that comes from never having failed at something, not because you\u2019re careful, but because you genuinely can\u2019t remember the last time it went wrong.' },
@@ -160,7 +156,6 @@ export const ESSAYS = {
     title: 'Stable, Not Solved.',
     description:
       'A thought about the difference between something appearing stable and something being genuinely reliable.',
-    date: 'September 9, 2026',
     linkedin: 'https://www.linkedin.com/pulse/stable-solved-osasumwen-scott-gtaqe',
     body: [
       { t: 'p', x: 'Something can be failing without being finished.' },
@@ -195,7 +190,6 @@ export const ESSAYS = {
     no: '06',
     title: 'A Page Before the Writing',
     description: 'Some decisions get made before the thinking starts.',
-    date: 'September 16, 2026',
     linkedin: 'https://www.linkedin.com/pulse/page-before-writing-osasumwen-scott-pmime',
     body: [
       { t: 'p', x: 'There is a particular kind of test a kid runs without anyone teaching them how. Not with words, not with a question. Just their eyes, deciding something before they\u2019ve touched the thing at all.' },
@@ -224,7 +218,6 @@ export const ESSAYS = {
     no: '07',
     title: 'Honest and Unfinished',
     description: 'Knowing what\u2019s wrong isn\u2019t enough.',
-    date: 'September 23, 2026',
     linkedin: 'https://www.linkedin.com/pulse/honest-unfinished-osasumwen-scott-ipuue',
     body: [
       { t: 'p', x: 'There is a particular kind of tension that comes from seeing exactly what\u2019s broken and still not being able to touch it. Not confusion. Not the kind where the problem genuinely escapes you. The other kind, where the diagnosis is already finished and your hands are the thing that isn\u2019t free.' },
@@ -248,7 +241,6 @@ export const ESSAYS = {
     no: '08',
     title: 'Somewhere Along the Way',
     description: 'Not every habit ends on purpose.',
-    date: 'September 30, 2026',
     linkedin: 'https://www.linkedin.com/pulse/somewhere-along-way-osasumwen-scott-rg8ye',
     body: [
       { t: 'p', x: 'There is a particular kind of muscle memory that survives long after you\u2019ve stopped using it. Not the kind you forget entirely. The other kind, the one that\u2019s still there, waiting, until one ordinary moment brings it back without asking permission first.' },
@@ -273,7 +265,6 @@ export const ESSAYS = {
     no: '09',
     title: 'The Quiet Workaround',
     description: 'Somewhere between broken and fine.',
-    date: 'October 7, 2026',
     linkedin: 'https://www.linkedin.com/pulse/quiet-workaround-osasumwen-scott-rmzme',
     body: [
       { t: 'p', x: 'There is a particular kind of normal that doesn\u2019t announce itself as a workaround at all. It just looks like how things are done, the way a closed fist of cloth wedged over a door frame can look less like an improvisation and more like common sense, if you\u2019ve grown up around enough people solving problems with whatever was already in the room.' },

@@ -29,6 +29,7 @@ import {
 } from './router';
 import { headForRoute } from './seo';
 import { BackBar, BackToTop } from './components/PageNavControls';
+import { DemoVideoProvider } from './components/DemoVideoModal';
 
 function currentPath() {
   return normalizePath(window.location.pathname);
@@ -164,9 +165,13 @@ function Site({ initialRoute }) {
         ) : route === '/journal' ? (
           lens === 'pictures' ? <PicturesJournal /> : <Journal />
         ) : caseSlug ? (
-          <CaseStudy slug={caseSlug} dark={caseSlug === 'deepclear' || caseSlug === 'safesignal'} />
+          <CaseStudy
+            key={caseSlug}
+            slug={caseSlug}
+            dark={caseSlug === 'deepclear' || caseSlug === 'safesignal'}
+          />
         ) : essaySlug ? (
-          <Essay slug={essaySlug} />
+          <Essay key={essaySlug} slug={essaySlug} />
         ) : route === '/connect' ? (
           lens === 'pictures' ? <PicturesConnect /> : <Connect />
         ) : (
@@ -183,7 +188,9 @@ function Site({ initialRoute }) {
 export default function App({ initialRoute }) {
   return (
     <LensProvider>
-      <Site initialRoute={initialRoute} />
+      <DemoVideoProvider>
+        <Site initialRoute={initialRoute} />
+      </DemoVideoProvider>
     </LensProvider>
   );
 }

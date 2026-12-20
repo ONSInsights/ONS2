@@ -18,6 +18,7 @@ import { CASES, CASE_ORDER } from './data/cases.js';
 import { ESSAYS, ESSAY_ORDER, FEATURED_HOMEPAGE_ESSAYS } from './data/essays.js';
 import { CASE_OG_IMAGES, DEFAULT_OG_IMAGE, headForRoute } from './seo.js';
 import { buildLlmsTxt, buildSitemapXml, getAllCanonicalRoutes } from './discovery.js';
+import { extractYouTubeId, getYouTubeEmbedUrl } from './utils/video.js';
 
 test('router normalizes trailing slashes and uppercase paths', () => {
   assert.equal(normalizePath(''), '/');
@@ -139,7 +140,7 @@ test('discovery generates valid sitemap.xml with all 20 canonical routes', () =>
 
 test('discovery generates llms.txt with positioning, all 5 products, all 9 essays, and contact info', () => {
   const llms = buildLlmsTxt();
-  assert.ok(llms.includes('# ONSInsights — Osasumwen Ngozi Scott'));
+  assert.ok(llms.includes('# ONSInsights · Osasumwen Ngozi Scott'));
   assert.ok(llms.includes('A different route into product. A perspective worth exploring.'));
   assert.ok(llms.includes("you're in the right place."));
   assert.ok(llms.includes('hello@onsinsights.com'));
@@ -157,5 +158,42 @@ test('discovery generates llms.txt with positioning, all 5 products, all 9 essay
       `llms.txt should link to essay ${slug}`,
     );
   }
+  assert.equal(llms.includes('\u2014'), false, 'llms.txt must not contain em dashes');
+});
+
+test('site copy contains zero em dashes and accurate WEAVE 10-person PM team wording', () => {
+  assert.equal(JSON.stringify(CASES).includes('\u2014'), false, 'CASES must not contain em dashes');
+  assert.equal(JSON.stringify(ESSAYS).includes('\u2014'), false, 'ESSAYS must not contain em dashes');
+
+  const weaveText = JSON.stringify(CASES.weave);
+  assert.equal(weaveText.includes('4 PMs'), false, 'WEAVE must not split team into 4 PMs / 2 designers');
+  assert.equal(weaveText.includes('2 designers'), false, 'WEAVE must not mention 2 designers');
+  assert.equal(weaveText.includes('cross-functional'), false, 'WEAVE must describe a 10-person team of Product Managers');
+  assert.ok(weaveText.includes('10-person team'), 'WEAVE should describe a 10-person team');
+  assert.equal(CASES.weave.demoVideo?.url, 'https://youtu.be/N7HCPQzKU0Q?si=JOJhXrE6u-AwHxCp');
+  assert.ok(buildLlmsTxt().includes('https://youtu.be/N7HCPQzKU0Q?si=JOJhXrE6u-AwHxCp'));
+
+  for (const route of getAllCanonicalRoutes()) {
+    const head = headForRoute(route);
+    assert.equal(head.title.includes('\u2014'), false, `Title for ${route} must not contain em dash`);
+    assert.equal(head.description.includes('\u2014'), false, `Description for ${route} must not contain em dash`);
+  }
+
+  const llms = buildLlmsTxt();
+  assert.equal(llms.includes('(undefined)'), false, 'llms.txt must not render undefined dates');
+  for (const slug of ESSAY_ORDER) {
+    assert.equal('date' in ESSAYS[slug], false, `Essay ${slug} must not expose a publish date`);
+  }
+});
+
+test('video utility extracts YouTube IDs and builds privacy-enhanced embed URLs', () => {
+  assert.equal(extractYouTubeId('https://youtu.be/N7HCPQzKU0Q?si=JOJhXrE6u-AwHxCp'), 'N7HCPQzKU0Q');
+  assert.equal(extractYouTubeId('https://www.youtube.com/watch?v=N7HCPQzKU0Q&t=12s'), 'N7HCPQzKU0Q');
+  assert.equal(extractYouTubeId('https://www.youtube.com/embed/N7HCPQzKU0Q'), 'N7HCPQzKU0Q');
+  assert.equal(extractYouTubeId('https://example.com/not-youtube'), null);
+  assert.equal(
+    getYouTubeEmbedUrl(CASES.weave.demoVideo.url),
+    'https://www.youtube-nocookie.com/embed/N7HCPQzKU0Q?autoplay=1&rel=0&modestbranding=1',
+  );
 });
 

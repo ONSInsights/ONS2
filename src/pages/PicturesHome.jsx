@@ -5,6 +5,7 @@ import { useLens } from '../hooks/useLens';
 import { CASES, CASE_ORDER } from '../data/cases';
 import { ESSAYS, FEATURED_HOMEPAGE_ESSAYS } from '../data/essays';
 import HomeInvitation from '../components/HomeInvitation';
+import { DemoVideoTrigger } from '../components/DemoVideoModal';
 
 function RouteLink({ to, className, children }) {
   return (
@@ -62,7 +63,7 @@ const JOURNEY = [
   {
     period: '2019–2020',
     title: 'Maritime Studies & ICT',
-    sub: 'First pivot — questioning where curiosity fits',
+    sub: 'First pivot: questioning where curiosity fits',
   },
   {
     period: '2020–2024',
@@ -130,7 +131,7 @@ const SHOWCASE_META = {
     logo: '/projects/weave-logo.png',
     shot: '/assets/aistudio/image_da0eb5c7.png',
     shotAlt: 'WEAVE manager dashboard for Lagos Coffee Co. showing shifts, team overview and open coverage',
-    highlight: '50+ discovery responses · 10-person cross-functional team · 28-second shift-claim flow',
+    highlight: '50+ discovery responses · 10-person team · 28-second shift-claim flow',
   },
 };
 
@@ -154,14 +155,14 @@ export default function PicturesHome() {
           </div>
           <div className="pic-cover-grid pic-cover-collage">
             <div className="pic-cover-copy">
-              <p className="eyebrow pic-eyebrow reveal font-hand">In pictures — let me show you.</p>
+              <p className="eyebrow pic-eyebrow reveal font-hand">In pictures, let me show you.</p>
               <h1 className="reveal">There&rsquo;s more than one way to be a person.</h1>
               <p className="cover-second reveal">
                 Somewhere between understanding how things work and wondering how they could work
                 better, I found Product Management.
               </p>
               <p className="pic-intro-lead reveal">
-                I&rsquo;m <strong>Osasumwen Ngozi Scott</strong> — an Agricultural Engineer turned
+                I&rsquo;m <strong>Osasumwen Ngozi Scott</strong>, an Agricultural Engineer turned
                 Product Manager who loves asking sharper questions, untangling messy systems, and
                 building AI-enabled products that actually hold up in real life.
               </p>
@@ -246,7 +247,7 @@ export default function PicturesHome() {
               Ideas are interesting. Seeing what they become is even better.
             </h2>
             <p className="pic-showcase-lede">
-              Five things I&rsquo;ve helped bring to life — from AI workflows that know when to
+              Five things I&rsquo;ve helped bring to life, from AI workflows that know when to
               pause, to safer ways to ask for help, to making group money less awkward. Open any
               of them to see how they came together.
             </p>
@@ -303,22 +304,33 @@ export default function PicturesHome() {
 
                       <p className="work-exhibit-tagline">{c.tagline}</p>
                       <p className="work-exhibit-proof">{m.highlight}</p>
-                      {role ? <p className="work-exhibit-role">Role — {role}</p> : null}
+                      {role ? <p className="work-exhibit-role">Role: {role}</p> : null}
                     </div>
 
                     <div className="work-exhibit-footer">
                       <span className="work-exhibit-cta" aria-hidden="true">
                         Read case study <span className="work-exhibit-arrow">&rarr;</span>
                       </span>
-                      {c.live ? (
-                        <a
-                          href={c.live.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="work-exhibit-live"
-                        >
-                          {c.live.label}
-                        </a>
+                      {c.live || c.demoVideo ? (
+                        <div className="work-exhibit-links">
+                          {c.live ? (
+                            <a
+                              href={c.live.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="work-exhibit-live"
+                            >
+                              {c.live.label}
+                            </a>
+                          ) : null}
+                          {c.demoVideo ? (
+                            <DemoVideoTrigger
+                              video={c.demoVideo}
+                              projectName={c.name}
+                              className="work-exhibit-live"
+                            />
+                          ) : null}
+                        </div>
                       ) : null}
                     </div>
                   </div>
@@ -343,7 +355,7 @@ export default function PicturesHome() {
             <span className="eyebrow">How I Got Here</span>
           </div>
           <h2 className="sec-head reveal">
-            It wasn&rsquo;t a straight line — and honestly, that&rsquo;s the best part.
+            It wasn&rsquo;t a straight line, and honestly, that&rsquo;s the best part.
           </h2>
           <ol className="journey-glance reveal">
             {JOURNEY.map((step) => (
@@ -390,7 +402,7 @@ export default function PicturesHome() {
                     <span className="pic-essay-title">{e.title}</span>
                     <span className="pic-essay-desc">{e.description}</span>
                     <span className="pic-essay-date">
-                      {e.date} <span aria-hidden="true">&rarr;</span>
+                      Read essay <span aria-hidden="true">&rarr;</span>
                     </span>
                   </RouteLink>
                 </li>
@@ -411,7 +423,7 @@ export default function PicturesHome() {
         <div className="container">
           <p className="closing-huge reveal">Still becoming. Still curious.</p>
           <p className="pic-close-note reveal">
-            There&rsquo;s a lot more behind the pictures — the detours, the why, and the stories in
+            There&rsquo;s a lot more behind the pictures: the detours, the why, and the stories in
             between.
           </p>
           <button

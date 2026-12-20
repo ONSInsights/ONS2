@@ -129,7 +129,7 @@ export default function Navbar({ route }) {
             ))}
           </ol>
         </nav>
-        <p className="mobile-menu-foot">A personal publication — Osasumwen Ngozi Scott</p>
+        <p className="mobile-menu-foot">A personal publication · Osasumwen Ngozi Scott</p>
       </div>
     </>
   );

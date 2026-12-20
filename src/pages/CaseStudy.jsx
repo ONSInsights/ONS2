@@ -2,6 +2,7 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import { navigate } from '../router';
 import { ScreenshotPlaceholder } from '../components/ScreenshotPlaceholder';
 import WorkFigure from '../components/WorkFigure';
+import { DemoVideoTrigger } from '../components/DemoVideoModal';
 import { CASES, CASE_ORDER } from '../data/cases';
 
 // Sidebar key lines — verbatim excerpts from the case copy in src/data/cases.js:
@@ -177,11 +178,21 @@ export default function CaseStudy({ slug, dark }) {
               </dl>
             </section>
           ) : null}
-          {c.live ? (
+          {c.live || c.demoVideo ? (
             <p className="live-line reveal">
-              <a href={c.live.url} target="_blank" rel="noreferrer" className="u-link">
-                {c.live.label}
-              </a>
+              {c.live ? (
+                <a href={c.live.url} target="_blank" rel="noreferrer" className="u-link">
+                  {c.live.label}
+                </a>
+              ) : null}
+              {c.live && c.demoVideo ? (
+                <span className="identity-sep" aria-hidden="true">
+                  ·
+                </span>
+              ) : null}
+              {c.demoVideo ? (
+                <DemoVideoTrigger video={c.demoVideo} projectName={c.name} className="u-link" />
+              ) : null}
             </p>
           ) : null}
           {KEYLINES[slug] ? <p className="case-keyline reveal">{KEYLINES[slug]}</p> : null}

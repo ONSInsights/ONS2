@@ -264,7 +264,7 @@ export default function Story() {
                     />
                   </div>
                   <figcaption>
-                    Agricultural Engineering at UNIBEN — MEE 221 engineering drawing and field
+                    Agricultural Engineering at UNIBEN: MEE 221 engineering drawing and field
                     machinery operation
                   </figcaption>
                 </figure>
@@ -295,7 +295,7 @@ export default function Story() {
                     />
                   </div>
                   <figcaption>
-                    Building the solar-powered egg incubator — drilling the cabinet, wiring the
+                    Building the solar-powered egg incubator: drilling the cabinet, wiring the
                     interior, and the completed incubator with the defense team. Final-year project
                     (2024).
                   </figcaption>
@@ -347,7 +347,7 @@ export default function Story() {
                       loading="lazy"
                     />
                   </div>
-                  <figcaption>SIWES rotation at NIFOR (2023) — machinery fabrication and testing</figcaption>
+                  <figcaption>SIWES rotation at NIFOR (2023): machinery fabrication and testing</figcaption>
                 </figure>
               ),
             },
@@ -357,7 +357,7 @@ export default function Story() {
                 <StoryFigure
                   src="/assets/aistudio/IMG_5888.JPG_90f8d278.jpg"
                   alt="Osasumwen in NYSC uniform holding her Certificate of National Service outdoors"
-                  caption="NYSC service (June 2025 – May 2026) — Delta State Tractor Hiring Agency"
+                  caption="NYSC service (June 2025 – May 2026): Delta State Tractor Hiring Agency"
                 />
               ),
             },
@@ -378,7 +378,7 @@ export default function Story() {
                     />
                   </div>
                   <figcaption>
-                    NIAE Delta State Chapter — annual conference and secondary-school engineering
+                    NIAE Delta State Chapter: annual conference and secondary-school engineering
                     sensitisation outreach
                   </figcaption>
                 </figure>
@@ -394,10 +394,10 @@ export default function Story() {
             'In 2023, I completed a Student Work Study placement at the Faculty Office of the Faculty of Engineering, University of Benin, supporting administrative activities, document management, meetings and departmental operations.',
             'These experiences exposed me to different kinds of responsibility. They also gave me opportunities to understand how much goes into keeping an organisation running.',
             'My practical exposure extended beyond the university environment. After the Work Study Programme, I had an opportunity to undertake a rotation at NIFOR (2023), where I gained hands-on exposure to oil palm operations, machinery fabrication and testing. It was another opportunity to see engineering principles in a working environment rather than only through academic exercises.',
-            'In 2025, I also stepped into retail operations at Kiddies Books Emporium — organising a catalogue taxonomy across 10,000+ books and coordinating WhatsApp order fulfilment. Working close to everyday buyers and inventory bottlenecks taught me how much friction quietly hides inside informal systems.',
+            'In 2025, I also stepped into retail operations at Kiddies Books Emporium, organising a catalogue taxonomy across 10,000+ books and coordinating WhatsApp order fulfilment. Working close to everyday buyers and inventory bottlenecks taught me how much friction quietly hides inside informal systems.',
             'Then came NYSC.',
             'From June 2025 to May 2026, I served at the Tractor Hiring Agency under the Ministry of Agriculture and Natural Resources in Delta State, supporting machinery deployment and preparing budget and resource-related field data reports.',
-            'It was eye-opening to see agricultural operations from another perspective — particularly the coordination, maintenance and trust required to make machinery services reliable when planting windows don\u2019t wait.',
+            'It was eye-opening to see agricultural operations from another perspective, particularly the coordination, maintenance and trust required to make machinery services reliable when planting windows don\u2019t wait.',
             'My NYSC experience also gave me opportunities to get involved with the Nigerian Institution of Agricultural Engineers (NIAE), Delta State Chapter. I participated in the chapter\u2019s annual conference and a secondary-school sensitisation programme aimed at introducing students to Agricultural Engineering and the opportunities within the discipline.',
             'But NYSC also became a period of personal exploration.',
             'Somewhere along the way, I began looking more deliberately at other areas I wanted to understand. I had explored different interests before, but I was becoming increasingly curious about how ideas could be developed into products, how problems could be investigated and how teams could work towards building useful solutions.',
@@ -443,7 +443,7 @@ export default function Story() {
             </p>
             <p className="sec-body">
               I proposed introducing a fail-closed human-intervention Clearance Gate rather than
-              allowing the system to keep cycling through unresolved risk — holding distribution
+              allowing the system to keep cycling through unresolved risk, holding distribution
               until human remediation drops exposure from $650K to $0 Safe Harbor and unlocks the
               Form E&amp;O-2026 Evidence Binder.
             </p>
@@ -466,7 +466,7 @@ export default function Story() {
             </p>
             <p className="sec-body">
               As Concept Originator and Product Lead, I defined the USD-locked multi-currency
-              accounting rules, group expense ledger and debt-netting experience — collapsing 8
+              accounting rules, group expense ledger and debt-netting experience, collapsing 8
               un-netted transfers into 3 direct AUSD settlements (~1.28s median across 10 runs on
               Monad Testnet).
             </p>
@@ -479,7 +479,7 @@ export default function Story() {
 
             <h3 className="story-subhead">SafeSignal: Designing for safety when visibility is a risk</h3>
             <p className="sec-body">
-              SafeSignal started as an individual product management assignment at TSAcademy — and I
+              SafeSignal started as an individual product management assignment at TSAcademy, and I
               built it myself from discovery through interactive prototyping and usability testing.
             </p>
             <p className="sec-body">
@@ -507,7 +507,7 @@ export default function Story() {
               interactions.
             </p>
             <p className="sec-body">
-              It wasn&rsquo;t just about making AI generate screens — it was about keeping the human
+              It wasn&rsquo;t just about making AI generate screens. It was about keeping the human
               maker understandable, in control and actively involved in shaping the outcome.
             </p>
 
@@ -517,11 +517,11 @@ export default function Story() {
               in to cover shifts, dealing with overtime and facing confusion over hours and pay.
             </p>
             <p className="sec-body">
-              Inside a 10-person cross-functional capstone team at TSAcademy, I originated the
-              concept, helped gather 50+ responses through Google Forms and follow-up interviews,
-              scoped the MVP workflows for inconsistent connectivity, and built the interactive
-              Lovable prototype featuring a 28-second shift-claim flow and transparent earnings
-              breakdowns.
+              Inside a 10-person team of Product Managers at TSAcademy, where each of us took on
+              different duties to bring the project to life, I originated the concept, helped gather
+              50+ responses through Google Forms and follow-up interviews, scoped the MVP workflows
+              for inconsistent connectivity, and built the interactive Lovable prototype featuring a
+              28-second shift-claim flow and transparent earnings breakdowns.
             </p>
 
             <h3 className="story-subhead">Still learning, still building</h3>

@@ -3,6 +3,7 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import { navigate } from '../router';
 import { CASES, CASE_ORDER } from '../data/cases';
 import { PhoneFrame, LaptopFrame } from '../components/DeviceFrames';
+import { DemoVideoTrigger } from '../components/DemoVideoModal';
 
 function RouteLink({ to, className, children }) {
   return (
@@ -133,8 +134,8 @@ function SafeSignalDisguiseToggle() {
         }
         caption={
           isDisguise
-            ? 'Cover screen — looks like an ordinary calculator ("hold 5s to return")'
-            : 'Active shield — 10-minute check-in countdown with automatic contact escalation'
+            ? 'Cover screen: looks like an ordinary calculator ("hold 5s to return")'
+            : 'Active shield: 10-minute check-in countdown with automatic contact escalation'
         }
       />
     </div>
@@ -175,7 +176,7 @@ export default function PicturesWork() {
               </div>
               <h1 className="reveal">Things I&rsquo;ve Been Building</h1>
               <p className="cover-second reveal">
-                Ideas are interesting — seeing what they can become is even better. Five products
+                Ideas are interesting. Seeing what they can become is even better. Five products
                 I&rsquo;ve shaped through curiosity, real trade-offs, and hands-on building.
               </p>
             </div>
@@ -285,12 +286,12 @@ export default function PicturesWork() {
                     <LaptopFrame
                       src="/assets/aistudio/image__1__e1e74b9d.png"
                       alt="DeepClear Studios 5-agent swarm flagging $650K exposure and holding distribution"
-                      caption="Before remediation — $650K exposure flagged, distribution held (0/3)"
+                      caption="Before remediation: $650K exposure flagged, distribution held (0/3)"
                     />
                     <LaptopFrame
                       src="/assets/aistudio/image__2__2827e697.png"
                       alt="DeepClear Studios post-remediation workspace showing $0 exposure and APPROVED Safe Harbor"
-                      caption="After human review — $0 exposure, APPROVED (3/3 Safe Harbor)"
+                      caption="After human review: $0 exposure, APPROVED (3/3 Safe Harbor)"
                     />
                     <div className="proom-flow" aria-hidden="true">
                       <FlowDiagram />
@@ -304,7 +305,7 @@ export default function PicturesWork() {
                     <PhoneFrame
                       src="/assets/aistudio/IMG_2942_4312d536.PNG"
                       alt="MeshTab mobile view of multi-currency group expenses and net balance"
-                      caption="Mobile ledger — USD-locked multi-currency splits"
+                      caption="Mobile ledger: USD-locked multi-currency splits"
                     />
                   </>
                 ) : null}
@@ -315,12 +316,12 @@ export default function PicturesWork() {
                     <PhoneFrame
                       src="/assets/aistudio/Screenshot_20260529-064029_1_a79e4675.jpg"
                       alt="SafeSignal Report Incident mobile screen showing auto-captured GPS coordinates and encrypted upload"
-                      caption="Report Incident — auto-captured GPS, anonymous by default"
+                      caption="Report Incident: auto-captured GPS, anonymous by default"
                     />
                     <LaptopFrame
                       src="/assets/aistudio/image__7__dee849d4.png"
                       alt="SafeSignal stealth home interface with 2-second hold alert and 10-minute check-in timer"
-                      caption="Stealth workspace — 2-second hold alert & 10-minute timer"
+                      caption="Stealth workspace: 2-second hold alert & 10-minute timer"
                     />
                   </>
                 ) : null}
@@ -357,12 +358,12 @@ export default function PicturesWork() {
                     <LaptopFrame
                       src="/assets/aistudio/image_da0eb5c7.png"
                       alt="WEAVE Lagos Coffee Co. manager dashboard showing active shifts and team coverage"
-                      caption="Manager view — Lagos Coffee Co. shifts & coverage"
+                      caption="Manager view: Lagos Coffee Co. shifts & coverage"
                     />
                     <PhoneFrame
                       src="/assets/aistudio/IMG_2931_34c14a9f.PNG"
                       alt="WEAVE mobile employee earnings breakdown showing 102,500 naira regular pay and overtime"
-                      caption="Employee earnings — ₦102,500 breakdown"
+                      caption="Employee earnings: ₦102,500 breakdown"
                     />
                     <PhoneFrame
                       src="/assets/aistudio/IMG_2933_beba8cca.PNG"
@@ -375,7 +376,7 @@ export default function PicturesWork() {
 
               {evidence ? <p className="proom-evidence">{evidence}</p> : null}
               <p className="mono-kicker">
-                {[role && `Role — ${role}`, stage && `Stage — ${stage}`].filter(Boolean).join(' · ')}
+                {[role && `Role: ${role}`, stage && `Stage: ${stage}`].filter(Boolean).join(' · ')}
               </p>
               <div className="proom-actions">
                 <RouteLink to={`/selected-work/${slug}`} className="cta-line">
@@ -385,6 +386,9 @@ export default function PicturesWork() {
                   <a href={c.live.url} target="_blank" rel="noreferrer" className="u-link">
                     {c.live.label}
                   </a>
+                ) : null}
+                {c.demoVideo ? (
+                  <DemoVideoTrigger video={c.demoVideo} projectName={c.name} className="u-link" />
                 ) : null}
               </div>
             </section>

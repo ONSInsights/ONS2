@@ -77,7 +77,7 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div className="form-confirm" role="status">
-        <p className="form-confirm-title">Thank you — your message is on its way.</p>
+        <p className="form-confirm-title">Thank you, your message is on its way.</p>
         <p className="form-confirm-note">
           I&rsquo;ll get back to you as soon as I can. If you&rsquo;d rather write directly, you can
           always reach me at{' '}

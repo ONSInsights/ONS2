@@ -210,7 +210,7 @@ export default function Connect() {
               className="end-mark"
               onClick={goHome}
             >
-              &mdash; End of contents · Back to the beginning &rarr;
+              End of contents · Back to the beginning &rarr;
             </a>
           </p>
         </div>

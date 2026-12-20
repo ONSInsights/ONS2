@@ -1,0 +1,46 @@
+# ONSInsights · Osasumwen Ngozi Scott
+
+> Personal brand, Product Management portfolio, and editorial publication by Osasumwen Ngozi Scott. A different route into product. A perspective worth exploring.
+
+My background may not look like the conventional product management route. But the problems I've worked on, the decisions I've made, and the way I approach building products are worth a closer look. If you're looking for a thoughtful product mind with room to grow and something meaningful to contribute, you're in the right place.
+
+## About Osasumwen Ngozi Scott
+
+- **Role & Focus:** Product Manager exploring product thinking, real-world systems, AI workflows, fintech UX, personal safety, and SME workforce coordination.
+- **Background:** Diploma in Maritime Studies and ICT (University of Benin, 2020); B.Eng. Agricultural Engineering, Second Class Upper (2:1), specialising in Food Processing and Storage (University of Benin, 2024); SIWES rotation at NIFOR (2023); NYSC service at the Delta State Tractor Hiring Agency (June 2025 – May 2026); Product Management certification at TSAcademy (January – July 2026).
+- **Contact:** hello@onsinsights.com
+- **LinkedIn:** https://linkedin.com/in/osasumwen-scott
+- **CV (PDF):** https://www.onsinsights.com/Osasumwen-Ngozi-Scott-CV.pdf
+
+## Core Pages
+
+- [Home](https://www.onsinsights.com/): ONSInsights by Product Manager Osasumwen Ngozi Scott. Exploring product thinking, real-world systems, AI workflows, and building things people can actually rely on.
+- [My Story](https://www.onsinsights.com/my-story): Every version of me has a story: the chapters behind Osasumwen Ngozi Scott, from Agricultural Engineering to Product Management.
+- [How I Think](https://www.onsinsights.com/how-i-think): How Osasumwen Ngozi Scott thinks: principles on understanding problems, perspectives, and building good work.
+- [Selected Work](https://www.onsinsights.com/selected-work): Selected work by Osasumwen Ngozi Scott: DeepClear Studios, MeshTab, SafeSignal, Museware, and WEAVE product journeys.
+- [Journal](https://www.onsinsights.com/journal): The Journal: essays, observations, and reflections on product, technology, people, and everything else.
+- [Connect](https://www.onsinsights.com/connect): Connect with Osasumwen Ngozi Scott. Good conversations have to start somewhere.
+
+## Selected Work (5 Live Products & Case Studies)
+
+- [DeepClear Studios](https://www.onsinsights.com/selected-work/deepclear): Giving autonomous workflows a way to handle uncertainty. Role: Product Collaborator. Stage: Live demo (Google Cloud Agentic Cinema Hackathon). Live demo: https://deepclear-studio.vercel.app/
+- [MeshTab](https://www.onsinsights.com/selected-work/meshtab): Making cross-currency group settlements feel familiar. Role: Concept Originator & Product Lead. Stage: Working testnet prototype (Monad Testnet). Live demo: https://mesh-tab.vercel.app/
+- [SafeSignal](https://www.onsinsights.com/selected-work/safesignal): Designing for safety when reaching for your phone is the most dangerous part. Role: Solo Product Manager & Builder (Individual Assignment). Stage: Interactive prototype (TSAcademy individual assignment). Live demo: https://safesignalbyossy.lovable.app/
+- [Museware](https://www.onsinsights.com/selected-work/museware): Exploring a more collaborative way to create with AI. Role: Product Direction & Experience. Stage: Live demo / prototype. Live demo: https://museware.vercel.app/
+- [WEAVE](https://www.onsinsights.com/selected-work/weave): Turning an everyday workforce problem into a product opportunity. Role: Product Originator & Product Lead. Stage: TSAcademy capstone interactive prototype. Live demo: https://weavetogether.lovable.app/ Demo video: https://youtu.be/N7HCPQzKU0Q?si=JOJhXrE6u-AwHxCp
+
+## Journal (9 Essays)
+
+- [The PRD Is Dead. Long Live The PRD.](https://www.onsinsights.com/journal/prd-is-dead): What happens when traditional product documentation meets the realities of modern product development?
+- [The Last Mile Isn’t a Logistics Problem](https://www.onsinsights.com/journal/last-mile): Exploring the distance between building something that works and building something people can actually use.
+- [No Such Thing As A Mistake.](https://www.onsinsights.com/journal/no-such-thing-as-a-mistake): A reflection on mistakes, hindsight, learning and the stories we tell ourselves about things that didn't go as planned.
+- [The Trust I Never Had to Earn Twice.](https://www.onsinsights.com/journal/the-trust-i-never-had-to-earn-twice): Exploring trust, consistency and the relationships in which actions speak louder than repeated explanations.
+- [Stable, Not Solved.](https://www.onsinsights.com/journal/stable-not-solved): A thought about the difference between something appearing stable and something being genuinely reliable.
+- [A Page Before the Writing](https://www.onsinsights.com/journal/a-page-before-the-writing): Some decisions get made before the thinking starts.
+- [Honest and Unfinished](https://www.onsinsights.com/journal/honest-and-unfinished): Knowing what’s wrong isn’t enough.
+- [Somewhere Along the Way](https://www.onsinsights.com/journal/somewhere-along-the-way): Not every habit ends on purpose.
+- [The Quiet Workaround](https://www.onsinsights.com/journal/the-quiet-workaround): Somewhere between broken and fine.
+
+## Discovery
+
+- [Sitemap](https://www.onsinsights.com/sitemap.xml): XML index of all 20 canonical pages on ONSInsights.

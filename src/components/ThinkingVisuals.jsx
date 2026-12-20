@@ -413,7 +413,7 @@ function P4Hierarchy() {
           </text>
         ))}
       </svg>
-      <p className="pv-note">I want to understand the impact — not just answer the loudest request.</p>
+      <p className="pv-note">I want to understand the impact, not just answer the loudest request.</p>
     </div>
   );
 }
@@ -503,7 +503,7 @@ function P5Constellation() {
         })}
       </svg>
       <p className="pv-caption">
-        Different strengths, different vantage points — aligned around one shared outcome.
+        Different strengths, different vantage points, aligned around one shared outcome.
       </p>
     </div>
   );

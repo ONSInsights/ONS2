@@ -2,6 +2,7 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import useParallax from '../hooks/useParallax';
 import { navigate } from '../router';
 import WorkFigure from '../components/WorkFigure';
+import { DemoVideoTrigger } from '../components/DemoVideoModal';
 import { CASES, CASE_ORDER } from '../data/cases';
 
 const WORK_DOMAINS = {
@@ -27,13 +28,23 @@ function RouteLink({ to, className, children }) {
   );
 }
 
-function LiveLink({ live, dark }) {
-  if (!live) return null;
+function LiveLink({ live, demoVideo, projectName, dark }) {
+  if (!live && !demoVideo) return null;
   return (
     <p className={dark ? 'live-line live-line-dark' : 'live-line'}>
-      <a href={live.url} target="_blank" rel="noreferrer" className="u-link">
-        {live.label}
-      </a>
+      {live ? (
+        <a href={live.url} target="_blank" rel="noreferrer" className="u-link">
+          {live.label}
+        </a>
+      ) : null}
+      {live && demoVideo ? (
+        <span className="identity-sep" aria-hidden="true">
+          ·
+        </span>
+      ) : null}
+      {demoVideo ? (
+        <DemoVideoTrigger video={demoVideo} projectName={projectName} className="u-link" />
+      ) : null}
     </p>
   );
 }
@@ -70,7 +81,7 @@ export default function Work() {
               <h1 className="reveal">Things I&rsquo;ve Been Building</h1>
               <p className="cover-second reveal">
                 Five products across AI verification, cross-border fintech, personal safety,
-                creative AI tools and SME workforce operations — each shaped through discovery,
+                creative AI tools and SME workforce operations, each shaped through discovery,
                 trade-offs and live prototyping.
               </p>
             </div>
@@ -313,7 +324,11 @@ export default function Work() {
               <RouteLink to="/selected-work/weave" className="cta-line">
                 Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
               </RouteLink>
-              <LiveLink live={CASES.weave.live} />
+              <LiveLink
+                live={CASES.weave.live}
+                demoVideo={CASES.weave.demoVideo}
+                projectName={CASES.weave.name}
+              />
             </div>
           </div>
         </article>

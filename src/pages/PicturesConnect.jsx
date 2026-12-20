@@ -265,7 +265,7 @@ export default function PicturesConnect() {
               to="/"
               className="end-mark"
             >
-              &mdash; End of contents · Back to the beginning &rarr;
+              End of contents · Back to the beginning &rarr;
             </RouteLink>
           </p>
         </div>

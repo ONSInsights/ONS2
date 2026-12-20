@@ -112,7 +112,7 @@ const WORK = [
     slug: 'deepclear',
     title: 'DeepClear Studios',
     desc: 'Fail-closed human oversight and E&O clearance verification for AI-assisted film workflows.',
-    tags: 'AI workflows · Human oversight · E&O verification',
+    tags: 'Fail-closed Clearance Gate · $650K → $0 Safe Harbor · Form E&O-2026 Binder',
     shot: '/assets/aistudio/image__1__e1e74b9d.png',
     shotAlt: 'DeepClear Studios multi-agent verification workspace flagging exposure and holding distribution',
   },
@@ -121,7 +121,7 @@ const WORK = [
     slug: 'meshtab',
     title: 'MeshTab',
     desc: 'USD-locked multi-currency group expense netting and instant AUSD settlement on Monad Testnet.',
-    tags: 'Product leadership · Fintech · Debt netting',
+    tags: '8 transfers → 3 AUSD settlements · ~1.28s median on Monad Testnet · Agora follow-up',
     shot: '/assets/aistudio/image_2ff87e4e.png',
     shotAlt: 'MeshTab Netting Theater collapsing group debts into three direct AUSD settlements',
   },
@@ -130,7 +130,7 @@ const WORK = [
     slug: 'safesignal',
     title: 'SafeSignal',
     desc: 'Discreet, calculator-disguised personal safety reporting shaped by lived experience and 12 interviews.',
-    tags: 'Solo build · Lived-experience discovery · Usability testing',
+    tags: 'Solo TSAcademy build · 12 interviews · 8/8 reported in < 60s · Calculator disguise',
     shot: '/assets/aistudio/image__7__dee849d4.png',
     shotAlt: 'SafeSignal stealth home interface with 2-second hold alert and 10-minute check-in timer',
   },
@@ -139,7 +139,7 @@ const WORK = [
     slug: 'museware',
     title: 'Museware',
     desc: 'Plan-before-execution AI app creation with an editable visual canvas and transactional undo.',
-    tags: 'AI products · Creative tools · Human-AI collaboration',
+    tags: 'Blueprint → Approve → Verified build · Editable visual canvas · One batch, one undo',
     shot: '/assets/aistudio/image_44849e3d.png',
     shotAlt: 'Museware landing page and live editable canvas',
   },
@@ -148,7 +148,7 @@ const WORK = [
     slug: 'weave',
     title: 'WEAVE',
     desc: 'Mobile-first workforce coordination, open shifts and earnings transparency for Nigerian SMEs.',
-    tags: 'Discovery · Product strategy · Prototyping',
+    tags: '50+ discovery responses · 10-person team · 28-second shift-claim flow',
     shot: '/assets/aistudio/image_da0eb5c7.png',
     shotAlt: 'WEAVE manager dashboard for Lagos Coffee Co. showing shifts and staff visibility',
   },
@@ -172,7 +172,7 @@ export default function Home() {
         <div className="container">
           <div className="masthead reveal">
             <span className="masthead-name">ONSINSIGHTS</span>
-            <span className="masthead-meta">A PERSONAL PUBLICATION — OSASUMWEN NGOZI SCOTT</span>
+            <span className="masthead-meta">A PERSONAL PUBLICATION · OSASUMWEN NGOZI SCOTT</span>
           </div>
           <div className="identity-strip reveal" aria-label="Product management focus">
             <p className="identity-line">PRODUCT MANAGEMENT</p>
@@ -216,7 +216,7 @@ export default function Home() {
                 better, I found Product Management.
               </p>
               <p className="cover-invite reveal">
-                I&rsquo;m a little bit of a lot of things — asking questions, looking closer, and
+                I&rsquo;m a little bit of a lot of things: asking questions, looking closer, and
                 understanding why things work the way they do. Come on in.
               </p>
               <div className="reveal">
@@ -249,7 +249,7 @@ export default function Home() {
           </h2>
           <p className="sec-lede reveal">
             Five products across AI verification, cross-currency fintech, personal safety, creative
-            tools and SME workforce operations — each shaped through discovery, trade-offs and live
+            tools and SME workforce operations, each shaped through discovery, trade-offs and live
             prototyping.
           </p>
           <ol className="index-list reveal" style={{ marginTop: '36px' }}>
@@ -296,7 +296,7 @@ export default function Home() {
           </div>
           <p className="sec-body reveal">
             My training in Agricultural Engineering taught me to trace how a system behaves under
-            real constraints — noticing the gap between what something is supposed to do and what
+            real constraints, noticing the gap between what something is supposed to do and what
             actually happens when real people use it.
           </p>
           <p className="sec-body reveal">
@@ -364,7 +364,7 @@ export default function Home() {
           <p className="sec-body reveal">
             I enjoy good conversations, movies, cooking, dancing, travelling, learning random things
             and occasionally doing absolutely nothing. There&rsquo;s more to life than the things we
-            build and the titles we collect — I&rsquo;m interested in experiencing it, too.
+            build and the titles we collect, and I&rsquo;m interested in experiencing it, too.
           </p>
         </div>
       </section>
@@ -387,7 +387,6 @@ export default function Home() {
                     <span className="idx-title home-journal-title">
                       {e.title}
                       <span className="idx-sub">{e.description}</span>
-                      {e.date ? <span className="home-journal-date">{e.date}</span> : null}
                     </span>
                     <span className="row-arrow" aria-hidden="true">
                       &rarr;
@@ -406,7 +405,7 @@ export default function Home() {
       {/* 07 — THE CLOSING (dark, clean without duplicate stacked logo) */}
       <section className="section section-dark" aria-label="The closing">
         <div className="container">
-          <Eyebrow no="07" label="The Closing — The Story Is Still Unfolding" />
+          <Eyebrow no="07" label="The Closing · The Story Is Still Unfolding" />
           <h2 className="closing-huge reveal">Still becoming. Still curious.</h2>
           <p className="sec-body reveal" style={{ marginTop: '24px' }}>
             If something here made you curious, started a conversation in your head or gave you an
