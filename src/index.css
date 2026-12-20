@@ -5990,7 +5990,7 @@ h2.reveal.visible {
    ============================================================ */
 .video-trigger-btn {
   appearance: none;
-  background: transparent;
+  background-color: transparent;
   border: 0;
   padding: 0 0 2px;
   margin: 0;
@@ -6151,4 +6151,232 @@ h2.reveal.visible {
     padding-right: 16px;
   }
 }
+
+/* ============================================================
+   PICTURES WORK — STORY-MATCHED 2-COL LAYOUT WITH CURATED PALETTE
+   ============================================================ */
+.pw-overviews .pw-block {
+  border-top: none;
+  border: 1px solid rgba(25, 26, 25, 0.1);
+  padding: clamp(30px, 4vw, 48px) clamp(20px, 3vw, 36px);
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.pw-overviews .pw-block-dark {
+  background: #17181b;
+  border-color: rgba(241, 237, 228, 0.12);
+}
+
+.pw-overviews .pw-block-slate {
+  background: #15191d;
+  border-color: rgba(241, 237, 228, 0.12);
+}
+
+.pw-overviews .pw-block-bronze {
+  background: #1b1814;
+  border-color: rgba(201, 168, 108, 0.22);
+}
+
+.pw-overviews .pw-block-sand {
+  background: #ebe4d6;
+  border-color: rgba(25, 26, 25, 0.14);
+}
+
+.pw-overviews .pw-block-dark .central-idea,
+.pw-overviews .pw-block-slate .central-idea,
+.pw-overviews .pw-block-bronze .central-idea {
+  border-left-color: var(--brass);
+}
+
+.pw-overviews .pw-block-dark .central-idea-label,
+.pw-overviews .pw-block-slate .central-idea-label,
+.pw-overviews .pw-block-bronze .central-idea-label {
+  color: var(--brass);
+}
+
+.pw-overviews .pw-block-dark .central-idea-line,
+.pw-overviews .pw-block-slate .central-idea-line,
+.pw-overviews .pw-block-bronze .central-idea-line {
+  color: var(--paper);
+}
+
+.pw-head-meta .work-no {
+  margin-bottom: 10px;
+}
+
+.pw-head-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pw-logo-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(241, 237, 228, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.pw-block-sand .pw-logo-chip {
+  background: var(--paper);
+  border-color: rgba(25, 26, 25, 0.14);
+}
+
+.pw-logo-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pw-domain-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.pw-block-sand .pw-domain-tag {
+  color: var(--stone);
+}
+
+.pw-stage {
+  margin: 0;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid rgba(241, 237, 228, 0.1);
+}
+
+.pw-block-sand .pw-stage {
+  border-color: rgba(25, 26, 25, 0.12);
+}
+
+.pw-stage.tone-deepclear {
+  background: radial-gradient(circle at 20% 0%, rgba(56, 86, 128, 0.32), rgba(14, 16, 20, 0.92));
+}
+
+.pw-stage.tone-meshtab {
+  background: radial-gradient(circle at 80% 0%, rgba(36, 114, 96, 0.24), rgba(20, 26, 24, 0.92));
+}
+
+.pw-stage.tone-safesignal {
+  background: radial-gradient(circle at 30% 0%, rgba(164, 114, 72, 0.2), rgba(14, 15, 18, 0.95));
+}
+
+.pw-stage.tone-museware {
+  background: radial-gradient(circle at 75% 0%, rgba(102, 78, 178, 0.24), rgba(19, 18, 28, 0.94));
+}
+
+.pw-stage.tone-weave {
+  background: radial-gradient(circle at 25% 0%, rgba(186, 138, 72, 0.26), rgba(20, 17, 14, 0.94));
+}
+
+.pw-window {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(241, 237, 228, 0.16);
+  background: #0e0f11;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+}
+
+.pw-window-chrome {
+  height: 22px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(241, 237, 228, 0.09);
+}
+
+.pw-window-chrome span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(241, 237, 228, 0.28);
+}
+
+.pw-window > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pw-compare {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.pw-caption {
+  margin-top: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(241, 237, 228, 0.72);
+}
+
+.pw-safesignal-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pw-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pw-stage-tab {
+  appearance: none;
+  background: transparent;
+  color: rgba(241, 237, 228, 0.74);
+  border: 1px solid rgba(241, 237, 228, 0.2);
+  padding: 6px 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.pw-stage-tab:hover,
+.pw-stage-tab:focus-visible {
+  border-color: var(--brass);
+  color: var(--paper);
+}
+
+.pw-stage-tab.is-active {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--graphite);
+}
+
+.pw-portrait-well {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  background: #0d0e11;
+}
+
+.pw-portrait-well img {
+  max-height: 440px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 14px;
+  display: block;
+}
+
 

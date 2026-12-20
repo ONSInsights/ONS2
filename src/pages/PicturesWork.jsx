@@ -1,9 +1,25 @@
 import { useState } from 'react';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
+import useParallax from '../hooks/useParallax';
 import { navigate } from '../router';
 import { CASES, CASE_ORDER } from '../data/cases';
-import { PhoneFrame, LaptopFrame } from '../components/DeviceFrames';
 import { DemoVideoTrigger } from '../components/DemoVideoModal';
+
+const WORK_DOMAINS = {
+  deepclear: 'AI Verification',
+  meshtab: 'Cross-Border Fintech',
+  safesignal: 'Personal Safety',
+  museware: 'Creative AI Tools',
+  weave: 'Workforce Operations',
+};
+
+const LOGOS = {
+  deepclear: '/projects/deepclear-logo.png',
+  meshtab: '/projects/meshtab-logo.svg',
+  safesignal: '/projects/safesignal-logo.svg',
+  museware: '/projects/museware-logo.svg',
+  weave: '/projects/weave-logo.png',
+};
 
 function RouteLink({ to, className, children }) {
   return (
@@ -20,151 +36,201 @@ function RouteLink({ to, className, children }) {
   );
 }
 
-function briefRow(brief, label) {
-  if (!Array.isArray(brief)) return '';
-  const row = brief.find((r) => r && r[0] === label);
-  return row ? String(row[1]).replace(/\.$/, '') : '';
+function LiveLink({ live, demoVideo, projectName, dark }) {
+  if (!live && !demoVideo) return null;
+  return (
+    <p className={dark ? 'live-line live-line-dark' : 'live-line'}>
+      {live ? (
+        <a href={live.url} target="_blank" rel="noreferrer" className="u-link">
+          {live.label}
+        </a>
+      ) : null}
+      {live && demoVideo ? (
+        <span className="identity-sep" aria-hidden="true">
+          ·
+        </span>
+      ) : null}
+      {demoVideo ? (
+        <DemoVideoTrigger video={demoVideo} projectName={projectName} className="u-link" />
+      ) : null}
+    </p>
+  );
 }
 
-const LOGOS = {
-  deepclear: '/projects/deepclear-logo.png',
-  meshtab: '/projects/meshtab-logo.svg',
-  safesignal: '/projects/safesignal-logo.svg',
-  museware: '/projects/museware-logo.svg',
-  weave: '/projects/weave-logo.png',
-};
-
-const WORK_DOMAINS = {
-  deepclear: 'AI Verification',
-  meshtab: 'Cross-Border Fintech',
-  safesignal: 'Personal Safety',
-  museware: 'Creative AI Tools',
-  weave: 'Workforce Operations',
-};
-
-function BeforeAfter() {
-  const [pos, setPos] = useState(50);
-  const pct = Math.min(100, Math.max(0, pos));
+function Brief({ items }) {
+  if (!items) return null;
   return (
-    <div className="compare reveal" aria-label="MeshTab debt netting before and after">
-      <img
-        className="compare-base"
-        src="/assets/aistudio/image_2ff87e4e.png"
-        alt="After netting: 3 direct AUSD settlements across four participants"
-        loading="lazy"
-        draggable={false}
-      />
-      <div
-        className="compare-before"
-        style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
-        aria-hidden="true"
-      >
-        <img
-          src="/assets/aistudio/image__3__a83e91bd.png"
-          alt=""
-          loading="lazy"
-          draggable={false}
-        />
+    <dl className="brief-block" aria-label="Project brief">
+      {items.map(([k, v]) => (
+        <div key={k} className="brief-row">
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ProjectHeader({ slug, no, name }) {
+  return (
+    <div className="pw-head-meta">
+      <span className="work-no" aria-hidden="true">
+        {no}
+      </span>
+      <div className="pw-head-badge">
+        <span className="pw-logo-chip" aria-hidden="true">
+          <img src={LOGOS[slug]} alt="" loading="lazy" />
+        </span>
+        <span className="pw-domain-tag">{WORK_DOMAINS[slug]}</span>
       </div>
-      <span className="compare-divider" style={{ left: `${pct}%` }} aria-hidden="true" />
-      <span className="compare-tag compare-tag-before">8 Un-Netted Transfers</span>
-      <span className="compare-tag compare-tag-after">3 Direct AUSD Settlements</span>
-      <input
-        className="compare-range"
-        type="range"
-        min="0"
-        max="100"
-        value={pct}
-        aria-label="Compare MeshTab before and after debt netting"
-        onChange={(e) => setPos(Number(e.target.value))}
-        onPointerDown={(e) => {
-          const el = e.currentTarget.parentElement;
-          if (!el) return;
-          const move = (ev) => {
-            const r = el.getBoundingClientRect();
-            const x = (ev.clientX - r.left) / (r.width || 1);
-            setPos(Math.round(Math.min(1, Math.max(0, x)) * 100));
-          };
-          move(e.nativeEvent);
-          const up = () => {
-            window.removeEventListener('pointermove', move);
-            window.removeEventListener('pointerup', up);
-          };
-          window.addEventListener('pointermove', move);
-          window.addEventListener('pointerup', up);
-        }}
-      />
+      <h2 className="work-name">{name}</h2>
     </div>
   );
 }
 
-function SafeSignalDisguiseToggle() {
-  const [mode, setMode] = useState('disguise');
-  const isDisguise = mode === 'disguise';
+function GalleryFrame({ tone, src, alt, caption, children }) {
   return (
-    <div className="disguise-stage">
-      <div className="disguise-controls" role="group" aria-label="SafeSignal screen view">
+    <figure className={`pw-stage tone-${tone}`}>
+      <div className="pw-window">
+        <div className="pw-window-chrome" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        {children || <img src={src} alt={alt} loading="lazy" decoding="async" />}
+      </div>
+      {caption ? <figcaption className="pw-caption">{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function MeshTabCompareStage() {
+  const [pos, setPos] = useState(50);
+  const pct = Math.min(100, Math.max(0, pos));
+  return (
+    <GalleryFrame
+      tone="meshtab"
+      caption="Drag to compare: 8 un-netted transfers collapsed into 3 direct AUSD settlements"
+    >
+      <div className="compare pw-compare" aria-label="MeshTab debt netting before and after">
+        <img
+          className="compare-base"
+          src="/assets/aistudio/image_2ff87e4e.png"
+          alt="After netting: 3 direct AUSD settlements across four participants"
+          loading="lazy"
+          draggable={false}
+        />
+        <div
+          className="compare-before"
+          style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
+          aria-hidden="true"
+        >
+          <img
+            src="/assets/aistudio/image__3__a83e91bd.png"
+            alt=""
+            loading="lazy"
+            draggable={false}
+          />
+        </div>
+        <span className="compare-divider" style={{ left: `${pct}%` }} aria-hidden="true" />
+        <span className="compare-tag compare-tag-before">8 Un-Netted</span>
+        <span className="compare-tag compare-tag-after">3 Direct AUSD</span>
+        <input
+          className="compare-range"
+          type="range"
+          min="0"
+          max="100"
+          value={pct}
+          aria-label="Compare MeshTab before and after debt netting"
+          onChange={(e) => setPos(Number(e.target.value))}
+          onPointerDown={(e) => {
+            const el = e.currentTarget.parentElement;
+            if (!el) return;
+            const move = (ev) => {
+              const r = el.getBoundingClientRect();
+              const x = (ev.clientX - r.left) / (r.width || 1);
+              setPos(Math.round(Math.min(1, Math.max(0, x)) * 100));
+            };
+            move(e.nativeEvent);
+            const up = () => {
+              window.removeEventListener('pointermove', move);
+              window.removeEventListener('pointerup', up);
+            };
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', up);
+          }}
+        />
+      </div>
+    </GalleryFrame>
+  );
+}
+
+function SafeSignalVisualStage() {
+  const [view, setView] = useState('workspace');
+  const views = {
+    workspace: {
+      src: CASES.safesignal.hero.src,
+      alt: CASES.safesignal.hero.alt,
+      caption: CASES.safesignal.hero.caption,
+      portrait: false,
+    },
+    disguise: {
+      src: '/projects/screens/safesignal-disguise.jpg',
+      alt: 'SafeSignal calculator-style cover screen with subtle hold 5s to return prompt',
+      caption: 'Cover screen: looks like an ordinary calculator ("hold 5s to return")',
+      portrait: true,
+    },
+    shield: {
+      src: '/assets/aistudio/Screenshot_20260529-063953_1_5f645630.jpg',
+      alt: 'SafeSignal active 10-minute check-in timer counting down with tap to cancel safety control',
+      caption: 'Active shield: 10-minute check-in countdown with automatic escalation',
+      portrait: true,
+    },
+  };
+  const active = views[view];
+  return (
+    <div className="pw-safesignal-wrap">
+      <div className="pw-stage-tabs" role="group" aria-label="SafeSignal screen view">
         <button
           type="button"
-          className={`disguise-btn${isDisguise ? ' is-active' : ''}`}
-          aria-pressed={isDisguise}
-          onClick={() => setMode('disguise')}
+          className={`pw-stage-tab${view === 'workspace' ? ' is-active' : ''}`}
+          aria-pressed={view === 'workspace'}
+          onClick={() => setView('workspace')}
+        >
+          Stealth Home
+        </button>
+        <button
+          type="button"
+          className={`pw-stage-tab${view === 'disguise' ? ' is-active' : ''}`}
+          aria-pressed={view === 'disguise'}
+          onClick={() => setView('disguise')}
         >
           Calculator Disguise
         </button>
         <button
           type="button"
-          className={`disguise-btn${!isDisguise ? ' is-active' : ''}`}
-          aria-pressed={!isDisguise}
-          onClick={() => setMode('shield')}
+          className={`pw-stage-tab${view === 'shield' ? ' is-active' : ''}`}
+          aria-pressed={view === 'shield'}
+          onClick={() => setView('shield')}
         >
-          Active Check-In Shield
+          Check-In Shield
         </button>
       </div>
-      <PhoneFrame
-        src={
-          isDisguise
-            ? '/projects/screens/safesignal-disguise.jpg'
-            : '/assets/aistudio/Screenshot_20260529-063953_1_5f645630.jpg'
-        }
-        alt={
-          isDisguise
-            ? 'SafeSignal calculator-style cover screen with subtle hold 5s to return prompt'
-            : 'SafeSignal active 10-minute check-in timer counting down with tap to cancel safety control'
-        }
-        caption={
-          isDisguise
-            ? 'Cover screen: looks like an ordinary calculator ("hold 5s to return")'
-            : 'Active shield: 10-minute check-in countdown with automatic contact escalation'
-        }
-      />
+      <GalleryFrame tone="safesignal" caption={active.caption}>
+        <div className={active.portrait ? 'pw-portrait-well' : ''}>
+          <img src={active.src} alt={active.alt} loading="lazy" decoding="async" />
+        </div>
+      </GalleryFrame>
     </div>
-  );
-}
-
-function FlowDiagram() {
-  return (
-    <svg viewBox="0 0 320 64" role="img" aria-label="Conflicting conclusions leading to uncertainty, resolved by human review">
-      <text x="4" y="26" fontSize="9" fill="currentColor" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.5">CONFLICTING CONCLUSIONS</text>
-      <text x="168" y="26" fontSize="9" fill="currentColor" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.5">UNCERTAINTY</text>
-      <text x="252" y="26" fontSize="9" fill="currentColor" fontFamily="IBM Plex Mono, monospace" letterSpacing="0.5">HUMAN REVIEW</text>
-      <line x1="134" y1="21" x2="154" y2="21" stroke="currentColor" strokeWidth="1.5" />
-      <polygon points="154,16 162,21 154,26" fill="currentColor" />
-      <line x1="228" y1="21" x2="242" y2="21" stroke="currentColor" strokeWidth="1.5" />
-      <polygon points="242,16 250,21 242,26" fill="currentColor" />
-      <rect x="30" y="40" width="260" height="2" fill="currentColor" opacity="0.35" />
-      <rect x="30" y="36" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="155" y="36" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="252" y="36" width="10" height="10" fill="currentColor" />
-    </svg>
   );
 }
 
 export default function PicturesWork() {
   const ref = useRevealOnScroll();
+  useParallax();
 
   return (
-    <div ref={ref} className="ps-page">
+    <div ref={ref} className="pw-page">
       {/* HEAD */}
       <section className="section work-head" aria-label="Selected work, in pictures">
         <div className="container">
@@ -172,16 +238,17 @@ export default function PicturesWork() {
             <div className="work-hero-copy">
               <div className="eyebrow-row reveal">
                 <span className="sec-no">03</span>
-                <span className="eyebrow">Selected Work</span>
+                <span className="eyebrow">Selected Work · Visual Edition</span>
               </div>
               <h1 className="reveal">Things I&rsquo;ve Been Building</h1>
               <p className="cover-second reveal">
-                Ideas are interesting. Seeing what they can become is even better. Five products
-                I&rsquo;ve shaped through curiosity, real trade-offs, and hands-on building.
+                Five products across AI verification, cross-border fintech, personal safety,
+                creative AI tools and SME workforce operations, each shaped through discovery,
+                trade-offs and live prototyping.
               </p>
             </div>
             <nav className="work-jump-index reveal" aria-label="Jump to product">
-              <p className="work-jump-label">Jump to a product</p>
+              <p className="work-jump-label">Index · Five Products</p>
               <ol className="work-jump-list">
                 {CASE_ORDER.map((slug) => {
                   const c = CASES[slug];
@@ -260,143 +327,167 @@ export default function PicturesWork() {
         </div>
       </section>
 
-      <div className="container">
-        {CASE_ORDER.map((slug) => {
-          const c = CASES[slug];
-          if (!c) return null;
-          const role = briefRow(c.brief, 'Role');
-          const stage = briefRow(c.brief, 'Stage');
-          const evidence = briefRow(c.brief, 'Evidence');
-          return (
-            <section key={slug} id={`work-${slug}`} className="proom reveal" aria-label={c.name}>
-              <div className="proom-head-row">
-                <span className="proj-chip" aria-hidden="true">
-                  <img src={LOGOS[slug]} alt="" loading="lazy" />
-                </span>
-                <p className="mono-kicker">
-                  {c.no} · {c.name}
-                </p>
-              </div>
-              <h2 className="proom-title">{c.tagline}</h2>
-              {c.context ? <p className="proom-context">{c.context}</p> : null}
+      <div className="container work-overviews pw-overviews">
+        {/* 01 DEEPCLEAR STUDIOS — deep espresso gallery surface */}
+        <article
+          id="work-deepclear"
+          className="work-block wb-dark pw-block pw-block-dark reveal"
+          aria-label="DeepClear Studios overview"
+        >
+          <div className="wb-visual">
+            <GalleryFrame
+              tone="deepclear"
+              src={CASES.deepclear.hero.src}
+              alt={CASES.deepclear.hero.alt}
+              caption={CASES.deepclear.hero.caption}
+            />
+          </div>
+          <div className="wb-text">
+            <ProjectHeader slug="deepclear" no="01" name="DeepClear Studios" />
+            <p className="work-tagline">{CASES.deepclear.tagline}</p>
+            <p className="work-desc">
+              Fail-closed human oversight and Form E&amp;O-2026 verification for AI-assisted film
+              workflows.
+            </p>
+            <Brief items={CASES.deepclear.brief} />
+            <div className="wb-actions">
+              <RouteLink to="/selected-work/deepclear" className="cta-line">
+                Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
+              </RouteLink>
+              <LiveLink live={CASES.deepclear.live} projectName={CASES.deepclear.name} dark />
+            </div>
+          </div>
+        </article>
 
-              <div className="proom-visual">
-                {slug === 'deepclear' ? (
-                  <>
-                    <LaptopFrame
-                      src="/assets/aistudio/image__1__e1e74b9d.png"
-                      alt="DeepClear Studios 5-agent swarm flagging $650K exposure and holding distribution"
-                      caption="Before remediation: $650K exposure flagged, distribution held (0/3)"
-                    />
-                    <LaptopFrame
-                      src="/assets/aistudio/image__2__2827e697.png"
-                      alt="DeepClear Studios post-remediation workspace showing $0 exposure and APPROVED Safe Harbor"
-                      caption="After human review: $0 exposure, APPROVED (3/3 Safe Harbor)"
-                    />
-                    <div className="proom-flow" aria-hidden="true">
-                      <FlowDiagram />
-                    </div>
-                  </>
-                ) : null}
+        {/* 02 MESHTAB — warm sandstone gallery surface with before/after netting slider */}
+        <article
+          id="work-meshtab"
+          className="work-block wb-ledger pw-block pw-block-sand reveal"
+          aria-label="MeshTab overview"
+        >
+          <div className="wb-text">
+            <ProjectHeader slug="meshtab" no="02" name="MeshTab" />
+            <p className="work-tagline">{CASES.meshtab.tagline}</p>
+            <p className="work-desc">
+              USD-locked multi-currency group expense netting collapsing 8 transfers into 3 direct
+              AUSD settlements on Monad Testnet.
+            </p>
+            <div className="central-idea">
+              <p className="central-idea-label">Central idea</p>
+              <p className="central-idea-line">{CASES.meshtab.centralIdea}</p>
+            </div>
+            <Brief items={CASES.meshtab.brief} />
+            <div className="wb-actions">
+              <RouteLink to="/selected-work/meshtab" className="cta-line">
+                Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
+              </RouteLink>
+              <LiveLink live={CASES.meshtab.live} projectName={CASES.meshtab.name} />
+            </div>
+          </div>
+          <div className="wb-visual">
+            <MeshTabCompareStage />
+          </div>
+        </article>
 
-                {slug === 'meshtab' ? (
-                  <>
-                    <BeforeAfter />
-                    <PhoneFrame
-                      src="/assets/aistudio/IMG_2942_4312d536.PNG"
-                      alt="MeshTab mobile view of multi-currency group expenses and net balance"
-                      caption="Mobile ledger: USD-locked multi-currency splits"
-                    />
-                  </>
-                ) : null}
+        {/* 03 SAFESIGNAL — deep slate stealth gallery surface with interactive screen switcher */}
+        <article
+          id="work-safesignal"
+          className="work-block wb-dark pw-block pw-block-slate reveal"
+          aria-label="SafeSignal overview"
+        >
+          <div className="wb-visual">
+            <SafeSignalVisualStage />
+          </div>
+          <div className="wb-text">
+            <ProjectHeader slug="safesignal" no="03" name="SafeSignal" />
+            <p className="work-tagline">{CASES.safesignal.tagline}</p>
+            <p className="work-desc">
+              Discreet, calculator-disguised personal safety reporting shaped by lived experience,
+              12 discovery interviews and an 8-participant usability study.
+            </p>
+            <div className="central-idea">
+              <p className="central-idea-label">Central idea</p>
+              <p className="central-idea-line">{CASES.safesignal.centralIdea}</p>
+            </div>
+            <Brief items={CASES.safesignal.brief} />
+            <div className="wb-actions">
+              <RouteLink to="/selected-work/safesignal" className="cta-line">
+                Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
+              </RouteLink>
+              <LiveLink live={CASES.safesignal.live} projectName={CASES.safesignal.name} dark />
+            </div>
+          </div>
+        </article>
 
-                {slug === 'safesignal' ? (
-                  <>
-                    <SafeSignalDisguiseToggle />
-                    <PhoneFrame
-                      src="/assets/aistudio/Screenshot_20260529-064029_1_a79e4675.jpg"
-                      alt="SafeSignal Report Incident mobile screen showing auto-captured GPS coordinates and encrypted upload"
-                      caption="Report Incident: auto-captured GPS, anonymous by default"
-                    />
-                    <LaptopFrame
-                      src="/assets/aistudio/image__7__dee849d4.png"
-                      alt="SafeSignal stealth home interface with 2-second hold alert and 10-minute check-in timer"
-                      caption="Stealth workspace: 2-second hold alert & 10-minute timer"
-                    />
-                  </>
-                ) : null}
+        {/* 04 MUSEWARE — warm sandstone gallery surface with offset framed showcase */}
+        <article
+          id="work-museware"
+          className="work-block wb-offset pw-block pw-block-sand reveal"
+          aria-label="Museware overview"
+        >
+          <div className="wb-text">
+            <ProjectHeader slug="museware" no="04" name="Museware" />
+            <p className="work-tagline">{CASES.museware.tagline}</p>
+            <p className="work-desc">
+              Plan-before-execution AI app builder combining editable Blueprints, Glasshouse vs.
+              Prism design tokens and transactional shared undo.
+            </p>
+            <Brief items={CASES.museware.brief} />
+            <div className="wb-actions">
+              <RouteLink to="/selected-work/museware" className="cta-line">
+                Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
+              </RouteLink>
+              <LiveLink live={CASES.museware.live} projectName={CASES.museware.name} />
+            </div>
+          </div>
+          <div className="wb-visual">
+            <GalleryFrame
+              tone="museware"
+              src={CASES.museware.hero.src}
+              alt={CASES.museware.hero.alt}
+              caption={CASES.museware.hero.caption}
+            />
+          </div>
+        </article>
 
-                {slug === 'museware' ? (
-                  <ol className="proom-strip">
-                    {[
-                      {
-                        src: '/assets/aistudio/image__2__bcf41d91.png',
-                        alt: 'Museware three-step workflow: Blueprint, Approve and Verified build',
-                        n: '01 · Blueprint',
-                      },
-                      {
-                        src: '/assets/aistudio/image__8__eedd98ed.png',
-                        alt: 'Museware editable blueprint approval screen with Build it and Adjust it controls',
-                        n: '02 · Approve',
-                      },
-                      {
-                        src: '/assets/aistudio/image__13__a2466892.png',
-                        alt: 'Museware live visual canvas editor with Layers and Props/Style/Events inspector',
-                        n: '03 · Visual Canvas',
-                      },
-                    ].map((s) => (
-                      <li key={s.src}>
-                        <LaptopFrame src={s.src} alt={s.alt} />
-                        <p className="mono-tag">{s.n}</p>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-
-                {slug === 'weave' ? (
-                  <>
-                    <LaptopFrame
-                      src="/assets/aistudio/image_da0eb5c7.png"
-                      alt="WEAVE Lagos Coffee Co. manager dashboard showing active shifts and team coverage"
-                      caption="Manager view: Lagos Coffee Co. shifts & coverage"
-                    />
-                    <PhoneFrame
-                      src="/assets/aistudio/IMG_2931_34c14a9f.PNG"
-                      alt="WEAVE mobile employee earnings breakdown showing 102,500 naira regular pay and overtime"
-                      caption="Employee earnings: ₦102,500 breakdown"
-                    />
-                    <PhoneFrame
-                      src="/assets/aistudio/IMG_2933_beba8cca.PNG"
-                      alt="WEAVE mobile time tracking and shift clock-in view"
-                      caption="Mobile time tracking & shift check-in"
-                    />
-                  </>
-                ) : null}
-              </div>
-
-              {evidence ? <p className="proom-evidence">{evidence}</p> : null}
-              <p className="mono-kicker">
-                {[role && `Role: ${role}`, stage && `Stage: ${stage}`].filter(Boolean).join(' · ')}
-              </p>
-              <div className="proom-actions">
-                <RouteLink to={`/selected-work/${slug}`} className="cta-line">
-                  Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
-                </RouteLink>
-                {c.live ? (
-                  <a href={c.live.url} target="_blank" rel="noreferrer" className="u-link">
-                    {c.live.label}
-                  </a>
-                ) : null}
-                {c.demoVideo ? (
-                  <DemoVideoTrigger video={c.demoVideo} projectName={c.name} className="u-link" />
-                ) : null}
-              </div>
-            </section>
-          );
-        })}
+        {/* 05 WEAVE — deep bronze-espresso gallery surface with live prototype & in-page video demo */}
+        <article
+          id="work-weave"
+          className="work-block wb-dark pw-block pw-block-bronze reveal"
+          aria-label="WEAVE overview"
+        >
+          <div className="wb-visual">
+            <GalleryFrame
+              tone="weave"
+              src={CASES.weave.hero.src}
+              alt={CASES.weave.hero.alt}
+              caption={CASES.weave.hero.caption}
+            />
+          </div>
+          <div className="wb-text">
+            <ProjectHeader slug="weave" no="05" name="WEAVE" />
+            <p className="work-tagline">{CASES.weave.tagline}</p>
+            <p className="work-desc">
+              Mobile-first workforce coordination, 28-second shift claiming and transparent earnings
+              visibility for Nigerian SMEs.
+            </p>
+            <Brief items={CASES.weave.brief} />
+            <div className="wb-actions">
+              <RouteLink to="/selected-work/weave" className="cta-line">
+                Read the case study <span className="arrow" aria-hidden="true">&rarr;</span>
+              </RouteLink>
+              <LiveLink
+                live={CASES.weave.live}
+                demoVideo={CASES.weave.demoVideo}
+                projectName={CASES.weave.name}
+                dark
+              />
+            </div>
+          </div>
+        </article>
 
         {/* CLOSE */}
-        <section className="ps-close reveal" aria-label="Next chapter">
+        <section className="work-close reveal" aria-label="Next chapter">
           <p className="contents-label eyebrow">Next Chapter</p>
           <ol className="index-list">
             <li className="index-row">
