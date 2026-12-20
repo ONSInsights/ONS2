@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Osasumwen Ngozi Scott — Product Manager CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 15mm 13mm 15mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #1a1a1a;
+        font-family: 'IBM Plex Sans', 'Liberation Sans', 'Noto Sans', Arial, sans-serif;
+        font-size: 9.2pt;
+        line-height: 1.44;
+        -webkit-font-smoothing: antialiased;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: #1a1a1a;
+        text-decoration: underline;
+        text-decoration-color: #a89880;
+        text-underline-offset: 2px;
+        text-decoration-thickness: 0.75px;
+      }
+
+      /* Header */
+      .cv-header {
+        padding-bottom: 8pt;
+        border-bottom: 1.5pt solid #111111;
+        margin-bottom: 9.5pt;
+      }
+
+      .cv-name {
+        margin: 0;
+        font-size: 19pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+        color: #111111;
+      }
+
+      .cv-role {
+        margin: 3.5pt 0 5.5pt;
+        font-size: 9.8pt;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        color: #4a4035;
+      }
+
+      .cv-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3pt 7pt;
+        font-size: 8.4pt;
+        color: #333333;
+        line-height: 1.35;
+      }
+
+      .cv-contact .sep {
+        color: #b0a89d;
+      }
+
+      /* Sections */
+      .cv-section {
+        margin-bottom: 10pt;
+      }
+
+      .cv-section-title {
+        margin: 0 0 6pt;
+        padding-bottom: 3pt;
+        border-bottom: 1pt solid #1c1c1c;
+        font-family: 'IBM Plex Sans', 'Liberation Sans', 'Noto Sans', Arial, sans-serif;
+        font-size: 9.2pt;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #111111;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      /* Summary */
+      .summary-lead {
+        margin: 0 0 2.5pt;
+        font-size: 9.3pt;
+        font-weight: 600;
+        color: #111111;
+      }
+
+      .summary-body {
+        margin: 0;
+        font-size: 8.95pt;
+        color: #242424;
+        line-height: 1.46;
+      }
+
+      /* Entries */
+      .entry {
+        margin-bottom: 8pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10pt;
+      }
+
+      .entry-title {
+        margin: 0;
+        font-size: 9.5pt;
+        font-weight: 700;
+        color: #111111;
+      }
+
+      .entry-title .pipe {
+        font-weight: 400;
+        color: #9e968a;
+        margin: 0 3.5pt;
+      }
+
+      .entry-title .role-tag {
+        font-weight: 500;
+        color: #383838;
+      }
+
+      .entry-date {
+        flex-shrink: 0;
+        font-family: 'IBM Plex Mono', 'Liberation Mono', monospace;
+        font-size: 7.6pt;
+        color: #4d4d4d;
+      }
+
+      .entry-sub {
+        margin: 1pt 0 3pt;
+        font-size: 8.4pt;
+        color: #4a4a4a;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10pt;
+      }
+
+      .entry-sub-left {
+        font-style: italic;
+      }
+
+      .entry-link {
+        flex-shrink: 0;
+        font-family: 'IBM Plex Mono', 'Liberation Mono', monospace;
+        font-size: 7.4pt;
+        color: #3d352a;
+      }
+
+      .entry-bullets {
+        margin: 0;
+        padding-left: 12.5pt;
+      }
+
+      .entry-bullets li {
+        margin: 0 0 2.2pt;
+        font-size: 8.8pt;
+        font-weight: 400;
+        color: #222222;
+        line-height: 1.42;
+      }
+
+      .entry-bullets li:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-bullets .note {
+        font-style: italic;
+        color: #525252;
+      }
+
+      /* Page 2 flow control */
+      .page-two-start {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .page-two-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 5.5pt;
+        margin-bottom: 11pt;
+        border-bottom: 0.6pt solid #cfcac2;
+        font-family: 'IBM Plex Mono', 'Liberation Mono', monospace;
+        font-size: 7.3pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #595959;
+      }
+
+      /* Compact items (Education, Writing, Leadership) */
+      .edu-item {
+        margin-bottom: 7.5pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .edu-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .edu-detail {
+        margin: 1.8pt 0 0;
+        font-size: 8.75pt;
+        color: #262626;
+        line-height: 1.45;
+      }
+
+      .simple-list {
+        margin: 0;
+        padding-left: 12.5pt;
+      }
+
+      .simple-list li {
+        margin: 0 0 4pt;
+        font-size: 8.85pt;
+        color: #222222;
+        line-height: 1.45;
+      }
+
+      .simple-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .inline-label {
+        font-weight: 600;
+        color: #111111;
+      }
+
+      /* Skills */
+      .skills-grid {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .skills-grid li {
+        margin: 0 0 4pt;
+        font-size: 8.85pt;
+        color: #222222;
+        line-height: 1.46;
+      }
+
+      .skills-grid li:last-child {
+        margin-bottom: 0;
+      }
+
+      .skill-label {
+        font-weight: 600;
+        color: #111111;
+      }
+
+      /* Page 2 generous rhythm */
+      .page-two .cv-section {
+        margin-bottom: 14pt;
+      }
+
+      .page-two .entry {
+        margin-bottom: 10pt;
+      }
+
+      .page-two .entry:last-child {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1 -->
+    <header class="cv-header">
+      <h1 class="cv-name">OSASUMWEN NGOZI SCOTT</h1>
+      <p class="cv-role">Product Manager | AI-Enabled Products &amp; Digital Workflows</p>
+      <div class="cv-contact">
+        <span>Nigeria</span>
+        <span class="sep">|</span>
+        <span>+234 903 645 5460</span>
+        <span class="sep">|</span>
+        <a href="mailto:hello@onsinsights.com">hello@onsinsights.com</a>
+        <span class="sep">|</span>
+        <a href="https://linkedin.com/in/osasumwen-scott">linkedin.com/in/osasumwen-scott</a>
+        <span class="sep">|</span>
+        <a href="https://onsinsights.com">onsinsights.com</a>
+      </div>
+    </header>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">Summary</h2>
+      <p class="summary-lead">Products fail when designed for ideal users; I build for reality.</p>
+      <p class="summary-body">
+        Agricultural Engineering graduate and Product Manager focused on AI verification workflows,
+        fintech infrastructure, personal safety, and mobile-first tools for real-world constraints.
+        Combines user discovery, workflow design, rapid AI prototyping, and operational discipline
+        to turn ambiguous problems into testable products.
+      </p>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="cv-section-title">Product Work &amp; Prototypes</h2>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">
+            DeepClear Studios<span class="pipe">|</span><span class="role-tag">Product Contributor</span>
+          </h3>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-sub-left">AI-powered screenplay clearance and evidence verification</span>
+          <a class="entry-link" href="https://deepclear-studio.vercel.app">deepclear-studio.vercel.app</a>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            Identified a core reliability failure mode in autonomous multi-agent workflows where
+            conflicting or unresolved findings could loop or self-approve without a clear
+            resolution path.
+          </li>
+          <li>
+            Proposed a fail-closed Clearance Gate that halts automation on contested findings and
+            escalates them for human review rather than allowing AI systems to manufacture
+            certainty.
+          </li>
+          <li>
+            Contributed to workflow refinement, product testing, and supporting evidence
+            documentation&mdash;including the E&amp;O Evidence Binder and Clearance
+            Passport&mdash;alongside an engineering partner.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">
+            MeshTab<span class="pipe">|</span><span class="role-tag">Product Lead</span>
+          </h3>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-sub-left">Cross-currency group expense and settlement prototype</span>
+          <a class="entry-link" href="https://mesh-tab.vercel.app">mesh-tab.vercel.app</a>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            Led product definition, user journeys, MVP scope, and onboarding for a mobile-first
+            group settlement experience built to hide blockchain complexity behind familiar expense
+            splitting.
+          </li>
+          <li>
+            Defined USD-locked accounting at entry, multi-currency debt netting, and simplified
+            settlement workflows in collaboration with an engineering partner.
+          </li>
+          <li>
+            Validated Monad Testnet prototype performance at a median of ~1.28 seconds across 10
+            test runs <span class="note">(unaudited prototype; no real funds handled)</span>.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">
+            SafeSignal<span class="pipe">|</span><span class="role-tag">Product Lead</span>
+          </h3>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-sub-left">Personal safety and anonymous reporting prototype</span>
+          <a class="entry-link" href="https://safesignalbyossy.lovable.app">safesignalbyossy.lovable.app</a>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            Conducted 12 lived-experience interviews to uncover safety constraints, privacy risks,
+            and reporting hesitation before defining MVP requirements and interaction flows.
+          </li>
+          <li>
+            Designed a discreet reporting experience combining a calculator-style interface, gesture
+            activation, and location capture.
+          </li>
+          <li>
+            Evaluated the prototype with 8 usability-testing participants: 8/8 completed reporting
+            in under 60 seconds, 8/8 rated the disguise essential, and 7/8 preferred anonymous
+            reporting.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">
+            Museware<span class="pipe">|</span><span class="role-tag">Product Collaborator</span>
+          </h3>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-sub-left">Collaborative AI visual application builder</span>
+          <a class="entry-link" href="https://museware.vercel.app">museware.vercel.app</a>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            Collaborated with an engineering partner on the product concept, interaction model, and
+            creative workflow for an AI-assisted visual builder using Meta Muse models.
+          </li>
+          <li>
+            Shaped user-control mechanics&mdash;plan-before-execution review, direct canvas editing,
+            validated changes, and reversible undo&mdash;clearly distinguishing confirmed canvas
+            features from explored AI-generation capabilities.
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <h3 class="entry-title">
+            WEAVE<span class="pipe">|</span><span class="role-tag">Product Lead</span>
+          </h3>
+          <span class="entry-date">Apr&ndash;May 2026</span>
+        </div>
+        <div class="entry-sub">
+          <span class="entry-sub-left">SME workforce management prototype &middot; TSAcademy Capstone</span>
+          <a class="entry-link" href="https://weavetogether.lovable.app">weavetogether.lovable.app</a>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            Led product discovery by gathering 50+ responses through Google Forms and conducting
+            follow-up interviews to examine scheduling, attendance, overtime, and
+            earnings-visibility challenges faced by SME employees and managers.
+          </li>
+          <li>
+            Translated research findings into product requirements and prioritised MVP
+            workflows&mdash;shift scheduling, open shifts, attendance tracking, overtime visibility,
+            and earnings transparency&mdash;for SMEs operating under inconsistent connectivity.
+          </li>
+          <li>
+            Originated the concept, led team coordination, and built the interactive prototype in
+            Lovable, demonstrating the shift-claim flow with a recorded completion time of 28
+            seconds.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- PAGE 2 -->
+    <div class="page-two page-two-start">
+      <div class="page-two-header">
+        <span>Osasumwen Ngozi Scott &middot; Product Manager</span>
+        <span>Page 2 of 2</span>
+      </div>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Operations &amp; Engineering Experience</h2>
+
+        <article class="entry">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              NYSC<span class="pipe">|</span><span class="role-tag">Tractor Hiring Agency, Ministry of Agriculture &amp; Natural Resources, Delta State</span>
+            </h3>
+            <span class="entry-date">Jun 2025&ndash;May 2026</span>
+          </div>
+          <ul class="entry-bullets" style="margin-top: 3pt">
+            <li>
+              Supported agricultural machinery deployment coordination and operational monitoring
+              across state field operations.
+            </li>
+            <li>
+              Prepared field-data, budget, and resource reports to support machinery deployment and
+              operational planning.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              Business Operations Associate<span class="pipe">|</span><span class="role-tag">Kiddies Books Emporium</span>
+            </h3>
+            <span class="entry-date">2025</span>
+          </div>
+          <ul class="entry-bullets" style="margin-top: 3pt">
+            <li>
+              Redesigned the inventory system for 10,000+ books, introducing structured
+              classification by genre, author, and age group to improve stock organisation,
+              discoverability, and retrieval.
+            </li>
+            <li>
+              Supported customer enquiries, purchase requests, and order fulfilment through
+              WhatsApp, coordinating order preparation, parcel organisation, and delivery
+              documentation.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              Faculty Office Assistant<span class="pipe">|</span><span class="role-tag">Faculty of Engineering, University of Benin</span>
+            </h3>
+            <span class="entry-date">2023</span>
+          </div>
+          <ul class="entry-bullets" style="margin-top: 3pt">
+            <li>
+              Supported departmental administration, document management, meeting preparation, and
+              routine office coordination.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              Industrial Trainee (SIWES)<span class="pipe">|</span><span class="role-tag">Nigerian Institute for Oil Palm Research (NIFOR)</span>
+            </h3>
+            <span class="entry-date">2023</span>
+          </div>
+          <ul class="entry-bullets" style="margin-top: 3pt">
+            <li>
+              Gained practical exposure to oil palm processing operations, machinery fabrication,
+              and equipment testing.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Education &amp; Certification</h2>
+
+        <div class="edu-item">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              Product Management Certification<span class="pipe">|</span><span class="role-tag">TSAcademy</span>
+            </h3>
+            <span class="entry-date">Certified Jul 10, 2026</span>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              B.Eng., Agricultural Engineering<span class="pipe">|</span><span class="role-tag">University of Benin</span>
+            </h3>
+            <span class="entry-date">2024</span>
+          </div>
+          <p class="edu-detail">
+            Second Class Upper (2:1) &middot; Specialisation: Food Processing and Storage.
+            Final-year project: Designed, fabricated, and wired a solar-powered egg incubator.
+          </p>
+        </div>
+
+        <div class="edu-item">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              Diploma in Maritime Studies and ICT<span class="pipe">|</span><span class="role-tag">University of Benin</span>
+            </h3>
+            <span class="entry-date">Jan 2020</span>
+          </div>
+          <p class="edu-detail">Credit.</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Writing &amp; Leadership</h2>
+
+        <article class="entry">
+          <div class="entry-top">
+            <h3 class="entry-title">
+              ONSInsights<span class="pipe">|</span><span class="role-tag">Author</span>
+            </h3>
+            <span class="entry-date">Aug 2026&ndash;Present</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-sub-left">Independent product &amp; technology publication</span>
+            <a class="entry-link" href="https://onsinsights.com/journal">onsinsights.com/journal</a>
+          </div>
+          <p class="edu-detail" style="margin-top: 1pt">
+            Publishes essays exploring product thinking, AI workflows, human-in-the-loop trust,
+            product documentation, and real-world system constraints.
+          </p>
+        </article>
+
+        <ul class="simple-list" style="margin-top: 7pt">
+          <li>
+            <span class="inline-label">University of Benin:</span> Vice President, National
+            Association of Industrial, Agricultural and Production Engineering Students (NAIPES)
+            (2020&ndash;2021); Class Liaison, Agricultural Engineering (2020&ndash;2024).
+          </li>
+          <li>
+            <span class="inline-label">Professional Engagement:</span> Participated in the planning
+            process and overall programme of the NIAE Delta State Chapter annual conference;
+            participated in engineering sensitisation activities for secondary-school students
+            during NYSC.
+          </li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-section-title">Skills &amp; Tools</h2>
+        <ul class="skills-grid">
+          <li>
+            <span class="skill-label">Product:</span> User Discovery &amp; Interviews, Usability
+            Testing, PRDs &amp; MVP Scoping, Workflow Design, Human-in-the-Loop Design,
+            Prioritisation, Rapid Prototyping.
+          </li>
+          <li>
+            <span class="skill-label">Product &amp; Collaboration Tools:</span> Notion, Jira,
+            Trello, Slack.
+          </li>
+          <li>
+            <span class="skill-label">AI &amp; Prototyping:</span> Claude, ChatGPT, Gemini,
+            Lovable, Replit, Google AI Studio.
+          </li>
+          <li>
+            <span class="skill-label">Design &amp; Productivity:</span> Figma, Canva, Excel,
+            PowerPoint, Google Workspace.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SafeSignal">
+  <rect width="48" height="48" rx="10" fill="#0B1412" />
+  <path
+    d="M24 8.5L36.5 13.8V23.4C36.5 31.3 31.1 37.9 24 40.5C16.9 37.9 11.5 31.3 11.5 23.4V13.8L24 8.5Z"
+    fill="#18C37E"
+    fill-opacity="0.16"
+    stroke="#18C37E"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M24 17.5V29.5M18.8 24.5L24 29.7L29.2 24.5"
+    fill="none"
+    stroke="#18C37E"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

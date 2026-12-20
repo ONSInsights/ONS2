@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.onsinsights.com/sitemap.xml
+# LLM summary: https://www.onsinsights.com/llms.txt
