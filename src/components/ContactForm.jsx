@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycby42oUmEmGyJYJ69JOQYH57X0tqMMugwvXho5eFTtBiFbkZ_AJOp6pi1H05-GwauiIT/exec';
+  'https://script.google.com/macros/s/AKfycbyJeHBWaDkJl2vOe8OHskaY3psqHKI3_EGicjRSPcPri-bXnbcRavPSYKoMt_QLAcE/exec';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,7 +24,11 @@ export default function ContactForm() {
       next.email = 'That email address doesn\u2019t look quite right.';
     }
     if (!subject.trim()) next.subject = 'Please add a subject.';
-    if (!message.trim()) next.message = 'Please add a few words about what you\u2019d like to discuss.';
+    if (!message.trim()) {
+      next.message = 'Please add a few words about what you\u2019d like to discuss.';
+    } else if (message.trim().length < 10) {
+      next.message = 'Please write at least 10 characters so I have enough context.';
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -39,7 +43,6 @@ export default function ContactForm() {
       return;
     }
     setStatus('sending');
-    const consolidatedMessage = `[NAME]: ${name.trim()}\n[SUBJECT]: ${subject.trim()}\n\n[MESSAGE]:\n${message.trim()}`;
     try {
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -47,13 +50,18 @@ export default function ContactForm() {
           name: name.trim(),
           email: email.trim(),
           subject: subject.trim(),
-          message: consolidatedMessage,
+          message: message.trim(),
+          company_website: honeypot,
         }),
       });
       let ok = false;
+      let serverMessage = '';
       try {
         const result = await res.json();
         ok = res.ok && result && result.status === 'success';
+        if (result && typeof result.message === 'string') {
+          serverMessage = result.message;
+        }
       } catch {
         ok = false;
       }
@@ -66,7 +74,7 @@ export default function ContactForm() {
         setErrors({});
       } else {
         setStatus('error');
-        setStatusNote('Something went wrong while sending your message.');
+        setStatusNote(serverMessage || 'Something went wrong while sending your message.');
       }
     } catch {
       setStatus('error');
