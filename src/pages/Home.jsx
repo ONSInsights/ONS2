@@ -204,7 +204,7 @@ export default function Home() {
                 rel="noreferrer"
                 className="u-link"
               >
-                CV (PDF) ↗
+                View CV ↗
               </a>
             </p>
           </div>

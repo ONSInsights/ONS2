@@ -43,7 +43,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
             >
-              CV (PDF) ↗
+              View CV ↗
             </a>
           </div>
         </div>

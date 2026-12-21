@@ -163,7 +163,7 @@ export default function PicturesConnect() {
                     rel="noreferrer"
                     className="u-link"
                   >
-                    Download CV (PDF) ↗
+                    View CV ↗
                   </a>
                   <span className="identity-sep" aria-hidden="true">·</span>
                   <a
@@ -228,7 +228,7 @@ export default function PicturesConnect() {
               rel="noreferrer"
               className="u-link"
             >
-              View CV (PDF) ↗
+              View CV ↗
             </a>
           </p>
           <p className="contents-label eyebrow reveal" style={{ marginTop: '48px' }}>

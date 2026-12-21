@@ -240,11 +240,11 @@ export default function PicturesWork() {
                 <span className="sec-no">03</span>
                 <span className="eyebrow">Selected Work · Visual Edition</span>
               </div>
-              <h1 className="reveal">Things I&rsquo;ve Been Building</h1>
+              <h1 className="reveal">Some things I&rsquo;ve been working on</h1>
               <p className="cover-second reveal">
-                Five products across AI verification, cross-border fintech, personal safety,
-                creative AI tools and SME workforce operations, each shaped through discovery,
-                trade-offs and live prototyping.
+                A collection of problems I&rsquo;ve explored, ideas I&rsquo;ve questioned, and
+                products I&rsquo;ve helped bring to life. Each one taught me something about
+                people, technology, and what it takes to make an idea work in the real world.
               </p>
             </div>
             <nav className="work-jump-index reveal" aria-label="Jump to product">
@@ -318,7 +318,7 @@ export default function PicturesWork() {
                     rel="noreferrer"
                     className="u-link"
                   >
-                    Download CV (PDF) ↗
+                    View CV ↗
                   </a>
                 </dd>
               </div>

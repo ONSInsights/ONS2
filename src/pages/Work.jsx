@@ -156,7 +156,7 @@ export default function Work() {
                     rel="noreferrer"
                     className="u-link"
                   >
-                    Download CV (PDF) ↗
+                    View CV ↗
                   </a>
                 </dd>
               </div>

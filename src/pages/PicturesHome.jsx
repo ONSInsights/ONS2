@@ -186,7 +186,7 @@ export default function PicturesHome() {
                   rel="noreferrer"
                   className="u-link"
                 >
-                  CV (PDF) ↗
+                  View CV ↗
                 </a>
               </p>
               <div className="pic-cover-actions reveal">
