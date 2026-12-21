@@ -171,8 +171,8 @@ export default function Home() {
       <section className="section cover" aria-label="Cover">
         <div className="container">
           <div className="masthead reveal">
-            <span className="masthead-name">ONSINSIGHTS</span>
-            <span className="masthead-meta">A PERSONAL PUBLICATION · OSASUMWEN NGOZI SCOTT</span>
+            <span className="masthead-name">OSASUMWEN NGOZI SCOTT</span>
+            <span className="masthead-meta">A PERSONAL PUBLICATION</span>
           </div>
           <div className="identity-strip reveal" aria-label="Product management focus">
             <p className="identity-line">PRODUCT MANAGEMENT</p>

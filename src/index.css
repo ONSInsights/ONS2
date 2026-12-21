@@ -493,6 +493,11 @@ button {
   gap: 10px;
 }
 
+.cover .masthead {
+  border-top: none;
+  padding-top: 0;
+}
+
 .masthead-name {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.74rem;

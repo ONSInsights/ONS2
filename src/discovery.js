@@ -97,6 +97,12 @@ My background may not look like the conventional product management route. But t
 - **LinkedIn:** https://linkedin.com/in/osasumwen-scott
 - **CV (PDF):** ${CANONICAL_HOST}/Osasumwen-Ngozi-Scott-CV.pdf
 
+## What Osasumwen Offers
+
+- **Core Strengths:** User discovery and lived-experience interviews, usability testing, PRD and MVP scoping, workflow design, human-in-the-loop AI reliability, rapid prototyping (Lovable, Google AI Studio, Replit, Figma), and operational execution under real-world constraints.
+- **Domains:** AI-enabled products and verification workflows, cross-border fintech UX, personal safety products, and mobile-first SME workforce operations.
+- **Open To:** Associate Product Manager and Product Manager roles, product collaborations, and conversations with teams building practical, reliable digital products (remote / global, UTC+1).
+
 ## Core Pages
 
 - [Home](${CANONICAL_HOST}/): ${DESCRIPTIONS['/']}

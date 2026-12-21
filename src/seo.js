@@ -7,7 +7,7 @@ export const CANONICAL_HOST = 'https://www.onsinsights.com';
 export const DEFAULT_OG_IMAGE = 'https://www.onsinsights.com/brand/og-default.png';
 
 export const TITLES = {
-  '/': 'ONSInsights · Osasumwen Ngozi Scott',
+  '/': 'Osasumwen Ngozi Scott · Product Manager | ONSInsights',
   '/my-story': 'My Story · ONSInsights',
   '/how-i-think': 'How I Think · ONSInsights',
   '/selected-work': 'Selected Work · ONSInsights',

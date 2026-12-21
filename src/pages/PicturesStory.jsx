@@ -216,7 +216,7 @@ export default function PicturesStory() {
                 ))}
               </div>
             </div>
-            <p className="ps-caption">I designed and constructed a solar-powered egg incubator.</p>
+            <p className="ps-caption">We designed and fabricated a solar-powered egg incubator.</p>
             <ChapterButton id="chapter-03" />
           </div>
         </Scene>
@@ -307,8 +307,7 @@ export default function PicturesStory() {
 
         <Scene no="06" title="Beyond the Work" thread="t-fade" flip>
           <div className="ps-text">
-            <p className="ps-big-title">Beyond the Work</p>
-            <figure className="case-figure story-figure figure-single" style={{ marginTop: '24px' }}>
+            <figure className="case-figure story-figure figure-single">
               <img
                 src="/assets/aistudio/IMG_4216_82b5ca4f.jpg"
                 alt="Silhouetted fingers pinching a golden sunset on the horizon"

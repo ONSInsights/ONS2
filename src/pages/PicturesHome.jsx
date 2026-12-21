@@ -146,10 +146,8 @@ export default function PicturesHome() {
       <section className="section pic-cover" aria-label="Cover in pictures">
         <div className="container">
           <div className="masthead pic-masthead reveal">
-            <span className="masthead-name">ONSINSIGHTS</span>
+            <span className="masthead-name">OSASUMWEN NGOZI SCOTT</span>
             <span className="masthead-meta">
-              <span className="masthead-segment">OSASUMWEN NGOZI SCOTT</span>
-              <span className="masthead-dot" aria-hidden="true">·</span>
               <span className="masthead-segment">PRODUCT MANAGER · UTC +1</span>
             </span>
           </div>

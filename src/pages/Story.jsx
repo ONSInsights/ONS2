@@ -317,7 +317,7 @@ export default function Story() {
             'I was particularly drawn to Agricultural Engineering because of its potential to address recurring problems in Nigerian agriculture. I liked the practical nature of the discipline and the idea of applying engineering principles to challenges that affect everyday life.',
             'I specialised in Food Processing and Storage, where I explored how engineering could improve the handling, processing and preservation of agricultural produce.',
             'I also enjoyed engineering drawing and the process of translating ideas into something that could be examined, understood and eventually built.',
-            'My final-year project brought some of that interest together. I designed and constructed a solar-powered egg incubator, getting involved in the practical work, including welding and electrical connections.',
+            'My final-year project brought some of that interest together. Alongside my project team, we designed and fabricated a solar-powered egg incubator, getting hands-on with the practical work, including welding and electrical connections.',
             'It was one thing to understand a concept in theory. It was another to work through the process of making something tangible.',
             'I graduated with a Second Class Upper (2:1) in Agricultural Engineering, specialising in Food Processing and Storage.',
             "Looking back, my academic journey wasn't a perfectly mapped-out route. It involved exploring one discipline, making another choice and discovering new interests along the way.",
